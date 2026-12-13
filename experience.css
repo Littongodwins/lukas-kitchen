@@ -137,3 +137,6 @@ details[open] .delivery-summary{border-bottom:1px solid #e0e3d9}
   .cart-items{min-height:75px}
   .drawer{overscroll-behavior:contain;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Source images use a consistent photographic crop without distortion. */
+@media(max-width:700px){.experience-card>img{aspect-ratio:4/3;object-position:center}}

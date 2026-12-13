@@ -45,3 +45,12 @@ Older highlight prices are not used as current prices. The three added experienc
 
 ## Delivery rates
 Transcribed from the Lukas Kitchen delivery rate card provided by the user (TikTok screenshot). South / Lake corridor lists several tiers but does not label the individual neighbourhood-to-price mapping in the supplied screenshot, so the page retains the published rate levels and checkout shows the range.
+
+
+## High-resolution photo refresh (14 December 2026)
+Replaced the low-resolution older highlight crops with authentic photography and original source-reel stills. No AI-generated food or AI upscaling. The newer photographs are representative of Lukas Kitchen's food and catering, rather than exact photographs of the older Picnic Sunday, festival and Mujje Tulye menus. The published prices and descriptions remain unchanged.
+
+- `assets/picnic-meal-hd.webp` (720 × 540) and `assets/lunchbox-food-hd.webp` (720 × 667) — still from the original lunchbox reel https://www.instagram.com/reel/DegqZFbRazm/
+- `assets/festival-food-hd.webp` (928 × 696) — outdoor food service, original reel cover https://www.instagram.com/reel/DeLkoJltnon/
+- `assets/group-meal-hd.webp` (720 × 540) — roasted meats and group meal, original outdoor buffet footage https://www.instagram.com/reel/DeLkoJltnon/
+- `assets/sharing-meal-hd.webp` (1206 × 904) — original Sunday lunch cover https://www.instagram.com/reel/DeEPZpyRZXP/
