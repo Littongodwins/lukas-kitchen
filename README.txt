@@ -7,3 +7,4 @@ Open index.html or serve the folder via an HTTP server. Keep the relative file s
 - Ordering is a direct message handoff; the customer sends the prepared message in WhatsApp and management handles price, scheduling, payment and fulfilment.
 - There is no live payments backend or real-time booking availability database.
 - For media origins, see PHOTO-SOURCES.md.
+- Delivery rates: dedicated delivery.html page with nine published corridors, individual/bulky and further-area rates. Checkout includes selected corridor, package size, rate guidance and preferred address in the WhatsApp order.

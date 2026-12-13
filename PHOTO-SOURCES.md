@@ -42,3 +42,6 @@ Four source reels have been downloaded, reviewed and trimmed into silent 720 × 
 - assets/platter-food.webp — food crop from the pinned platter menu: https://www.instagram.com/lukas_kitchen_ltd/p/DSXD_E_DbcZ/
 
 Older highlight prices are not used as current prices. The three added experiences use enquiry actions.
+
+## Delivery rates
+Transcribed from the Lukas Kitchen delivery rate card provided by the user (TikTok screenshot). South / Lake corridor lists several tiers but does not label the individual neighbourhood-to-price mapping in the supplied screenshot, so the page retains the published rate levels and checkout shows the range.
