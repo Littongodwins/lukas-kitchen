@@ -1,5 +1,5 @@
 LUKAS KITCHEN LTD - DIGITAL EXPERIENCE CONCEPT
-Prepared by T3Clar
+Prepared for Lukas Kitchen Ltd
 
 HOW TO RUN
 1. Extract all files from this ZIP into one folder.
