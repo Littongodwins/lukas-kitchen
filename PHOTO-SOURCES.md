@@ -15,3 +15,12 @@ Original post and reel cover images from Lukas Kitchen’s Instagram feed, resiz
 - `assets/vivo-event.webp` — Vivo Energy corporate event: https://www.instagram.com/lukas_kitchen_ltd/reel/DgoolVcIssA/
 
 Logo supplied by the user.
+
+## Client marks
+
+Client names reflect events identified in the business's published portfolio; logos are included for identification, not endorsement. Obtain approval before commercial launch.
+
+- Vivo Energy: https://pbs.twimg.com/profile_images/1988280649396920320/v70wLpSe.jpg
+- Absa: https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Absa_Logo.svg/3840px-Absa_Logo.svg.png
+- AVSI Foundation: https://back.avsi.org/uploads/eff17c79-a7b1-4e90-a496-a55f2128d9b7_large-4.jpg
+- Uganda Media Centre (official coat of arms displayed on website): https://mediacentre.go.ug/
