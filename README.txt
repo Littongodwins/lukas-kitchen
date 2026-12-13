@@ -22,3 +22,9 @@ assets/: authentic Lukas Kitchen social media imagery and supplied logo
 
 IMPORTANT
 The website is a private presentation concept. Branding, prices, contact details, services and imagery should be approved by Lukas Kitchen before public launch. Website imagery is sourced from Lukas Kitchen’s published Instagram portfolio; see PHOTO-SOURCES.md. Photos may show packaging or a related service rather than exact products. Obtain permission from management and relevant rights holders before commercial launch. Ordering, catering bookings and contact enquiries are simulated and do not send requests, collect actual payments or process orders. No backend, payment integration, hosting credentials or production customer records are included.
+
+SHORT CLIPS AND ENQUIRIES
+experience.css: additional responsive clips, icon-only order bag, and floating WhatsApp link.
+clips.js: click-to-load original Instagram reel playback and source links.
+order-v2.js and pages-v2.js: current ordering and shared-page scripts (new paths for browser caching).
+The floating WhatsApp action opens a prefilled enquiry for the customer to review and send; no message is sent automatically.

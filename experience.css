@@ -1,0 +1,44 @@
+
+/* Short clips, compact order bag, and direct enquiry action. */
+.nav .bag{position:relative;display:inline-grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;border-radius:0;background:transparent;color:var(--ink);border:1px solid #b9c1b5}
+.nav .bag .bag-icon{display:block;width:25px;height:25px}
+.nav .bag #cart-count{position:absolute;top:-6px;right:-7px;display:grid;place-items:center;min-width:19px;width:auto;height:19px;padding:0 4px;font-family:Arial,sans-serif;color:#fff;background:#244c37;border:1.5px solid #fffefa;border-radius:12px;font-size:10px;font-weight:700;line-height:1}
+.nav .bag:hover{background:#e9eee7;color:#183326}
+.nav .bag:focus-visible,.whatsapp-float:focus-visible,.clip-card:focus-visible,.clip-close:focus-visible{outline:3px solid #b69d69;outline-offset:4px}
+.short-clips{max-width:none;background:#172e24;color:#fffefa;scroll-margin-top:115px}
+.clips-section-header{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:34px}
+.clips-section-header .eyebrow{color:#d8c69b}
+.short-clips .clips-section-header h2{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;font-size:clamp(37px,5vw,68px);line-height:1.06;margin:7px 0 12px;color:#fffefa}
+.short-clips .clips-section-header h2 em{color:#d9c494}
+.clips-section-header p{margin:0;color:#d9e1d8;font-size:16px;line-height:1.6}
+.short-clips .button-outline{white-space:nowrap;border:1px solid #b0baac;color:#fffefa;background:transparent;flex-shrink:0}
+.short-clips .button-outline:hover{background:#fffefa;color:#182d24}
+.clips-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.clips-gallery .clips-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.clip-card{display:block;min-width:0;background:#244235;border:1px solid #54685b;overflow:hidden;text-decoration:none;color:#fffefa}
+.clip-poster{position:relative;overflow:hidden;aspect-ratio:9/14;background:#10251b}
+.clip-poster img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 56%;transition:transform .3s ease}
+.clip-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a1c1460,transparent 50%);pointer-events:none}
+.clip-card:hover .clip-poster img,.clip-card:focus-visible .clip-poster img{transform:scale(1.035)}
+.clip-play{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:56px;height:56px;border:1px solid rgba(255,255,255,.7);background:rgba(18,38,28,.68);backdrop-filter:blur(4px);color:#fff;border-radius:50%;transition:background .2s ease}
+.clip-play-icon{width:28px;height:28px;margin-left:3px}
+.clip-card:hover .clip-play{background:#faf9f5;color:#183629;border-color:#faf9f5}
+.clip-meta{padding:18px 16px 20px}
+.clip-meta>span{display:block;color:#d7c79c;text-transform:uppercase;font-size:10px;font-weight:600;letter-spacing:.10em;margin-bottom:9px;line-height:1.4}
+.clip-meta h3{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(19px,2.1vw,28px);line-height:1.14;color:#fffefa;overflow-wrap:anywhere}
+.clip-dialog{box-sizing:border-box;background:#fffefa;color:var(--ink);border:0;padding:0;width:min(430px,94vw);max-width:94vw;max-height:94vh;max-height:94dvh;overflow:auto;box-shadow:0 18px 80px #0009;border-radius:12px}
+.clip-dialog::backdrop{background:#0c1b14cf}
+.clip-dialog-inner{display:flex;flex-direction:column}
+.clip-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
+.clip-dialog-header h2,.inner-page .clip-dialog-header h2{margin:0;font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.2;letter-spacing:-.01em}
+.clip-close{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;padding:0;background:#f4f2ec;border:1px solid #d8ddd4;color:var(--ink);border-radius:50%;cursor:pointer}
+.clip-dialog iframe{width:100%;height:min(76vh,770px);height:min(76dvh,770px);border:0;background:#f4f2ec;display:block}
+.clip-dialog-footer{padding:12px 16px;text-align:center;border-top:1px solid var(--border)}
+.clip-dialog-footer a{font-size:13px;font-weight:600;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.whatsapp-float{position:fixed;right:clamp(14px,2.6vw,32px);bottom:calc(19px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:#176e48;color:white;padding:13px 19px;min-height:53px;box-shadow:0 4px 18px rgba(15,44,29,.28);font-size:13px;font-weight:600;text-decoration:none;transition:transform .18s ease,background .18s ease}
+.whatsapp-float svg{flex:none;width:26px;height:26px}
+.whatsapp-float:hover{background:#115b3b;transform:translateY(-2px);color:#fff}
+@media(max-width:1100px){.nav nav{gap:11px}.nav-book{display:none}}
+@media(max-width:850px){.clips-section-header{align-items:flex-start;flex-direction:column;gap:17px;margin-bottom:24px}.clips-home .clips-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(195px,36%);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#899c84 #203c2d;padding:3px 3px 13px;gap:13px}.clips-home .clip-card{scroll-snap-align:start}.clips-gallery .clips-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.clip-meta{padding:15px 12px 18px}.clip-meta h3{font-size:23px}}
+@media(max-width:600px){.short-clips{scroll-margin-top:90px}.clips-home .clips-grid{grid-auto-columns:minmax(183px,67%)}.clip-meta h3{font-size:20px}.clip-play{width:48px;height:48px}.clip-play-icon{width:24px;height:24px}.whatsapp-float{bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px;width:54px;height:54px;min-height:54px;padding:0;border-radius:50%}.whatsapp-float span{display:none}.whatsapp-float svg{width:30px;height:30px}.nav .bag{flex-basis:42px;width:42px;height:42px;min-height:42px}.premium-footer{padding-bottom:62px}.clip-dialog-header h2,.inner-page .clip-dialog-header h2{font-size:18px}.clip-dialog iframe{height:calc(100dvh - 145px);max-height:700px}}
+@media(prefers-reduced-motion:reduce){.clip-poster img,.clip-play,.whatsapp-float{transition:none}}
