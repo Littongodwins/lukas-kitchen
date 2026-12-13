@@ -85,3 +85,16 @@ h2 em{color:#647c53}.welcome .welcome-description{max-width:620px;margin:20px au
 /* Allow all four social destinations to fit on narrow screens. */
 @media(max-width:600px){.social-top{flex-wrap:wrap;justify-content:center;gap:6px}.social-top>span:first-child{font-size:10px}.header-socials{margin:0;justify-content:center;flex-wrap:wrap;gap:9px}.header-socials .social-link+.social-link{padding-left:9px}}
 @media(max-width:390px){.social-top>span:first-child{width:100%;text-align:center}.header-socials{width:100%;gap:8px}}
+
+/* Real portrait photographs are presented as a restrained editorial diptych. */
+.luxe-hero .hero-photo{left:43%;right:0;width:57%;display:grid;grid-template-columns:1.15fr .85fr;gap:4px;overflow:hidden}
+.luxe-hero .hero-photo img{display:block;position:static;min-width:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.luxe-hero .hero-photo .hero-detail{object-position:50% 50%}
+.luxe-hero::after{background:linear-gradient(90deg,#172e24 0%,#172e24 36%,#172e24a6 50%,#172e2426 76%,#172e2400 100%),linear-gradient(0deg,#152a20b5,transparent 28%)}
+.luxe-hero .hero-copy{max-width:850px}
+.luxe-hero h1{max-width:750px;font-size:clamp(54px,6.4vw,96px)}
+.feature-image img[src$="platter-menu.webp"]{object-fit:contain;background:#19251d;padding:12px}
+.gallery-item img[src$="platter-menu.webp"]{object-fit:contain;background:#1f362b}
+.food-card img[src$="platter-menu.webp"]{object-fit:contain;background:#19251d}
+@media(max-width:850px){.luxe-hero .hero-photo{left:0;width:100%;grid-template-columns:1fr 1fr}.luxe-hero::after{background:linear-gradient(90deg,#14251de0,#14251d61),linear-gradient(0deg,#152a20c7,transparent 55%)}.luxe-hero h1{font-size:clamp(48px,8vw,76px)}}
+@media(max-width:600px){.luxe-hero .hero-photo{display:block}.luxe-hero .hero-photo .hero-detail{display:none}.luxe-hero .hero-photo img{object-position:center 56%}.luxe-hero::after{background:linear-gradient(90deg,#14251de0,#14251d70),linear-gradient(0deg,#152a20b8,transparent 55%)}.luxe-hero h1{font-size:clamp(44px,10.5vw,62px)}}

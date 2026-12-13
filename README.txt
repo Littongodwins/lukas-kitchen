@@ -18,7 +18,7 @@ premium.css: premium responsive visual design
 proposal.css: management proposal and print styles
 app.js: homepage ordering, cart, catering estimate and navigation logic
 pages.js: gallery, enquiry preview and shared navigation
-assets/: illustrative food and catering photography
+assets/: authentic Lukas Kitchen social media imagery and supplied logo
 
 IMPORTANT
-The website is a private presentation concept. Branding, prices, contact details, services and imagery should be approved by Lukas Kitchen before public launch. Images are illustrative, not actual Lukas Kitchen photography. Ordering, catering bookings and contact enquiries are simulated and do not send requests, collect actual payments or process orders. No backend, payment integration, hosting credentials or production customer records are included.
+The website is a private presentation concept. Branding, prices, contact details, services and imagery should be approved by Lukas Kitchen before public launch. Website imagery is sourced from Lukas Kitchen’s published Instagram portfolio; see PHOTO-SOURCES.md. Photos may show packaging or a related service rather than exact products. Obtain permission from management and relevant rights holders before commercial launch. Ordering, catering bookings and contact enquiries are simulated and do not send requests, collect actual payments or process orders. No backend, payment integration, hosting credentials or production customer records are included.
