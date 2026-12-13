@@ -42,3 +42,27 @@
 @media(max-width:850px){.clips-section-header{align-items:flex-start;flex-direction:column;gap:17px;margin-bottom:24px}.clips-home .clips-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(195px,36%);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#899c84 #203c2d;padding:3px 3px 13px;gap:13px}.clips-home .clip-card{scroll-snap-align:start}.clips-gallery .clips-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.clip-meta{padding:15px 12px 18px}.clip-meta h3{font-size:23px}}
 @media(max-width:600px){.short-clips{scroll-margin-top:90px}.clips-home .clips-grid{grid-auto-columns:minmax(183px,67%)}.clip-meta h3{font-size:20px}.clip-play{width:48px;height:48px}.clip-play-icon{width:24px;height:24px}.whatsapp-float{bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px;width:54px;height:54px;min-height:54px;padding:0;border-radius:50%}.whatsapp-float span{display:none}.whatsapp-float svg{width:30px;height:30px}.nav .bag{flex-basis:42px;width:42px;height:42px;min-height:42px}.premium-footer{padding-bottom:62px}.clip-dialog-header h2,.inner-page .clip-dialog-header h2{font-size:18px}.clip-dialog iframe{height:calc(100dvh - 145px);max-height:700px}}
 @media(prefers-reduced-motion:reduce){.clip-poster img,.clip-play,.whatsapp-float{transition:none}}
+
+/* Native, locally hosted event films and outdoor experiences. */
+.native-card{cursor:default}
+.native-video{width:100%;display:block;aspect-ratio:9/16;object-fit:contain;background:#10251b;max-height:640px}
+.clips-gallery .clips-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.experiences-section{background:#f4f2eb;scroll-margin-top:100px}
+.experiences-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.experience-card{background:#fffefa;border:1px solid #dedfd6;min-width:0}
+.experience-card>img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.experience-card>div{padding:24px}
+.experience-card h3{font-family:var(--serif);font-size:clamp(23px,2.4vw,34px);line-height:1.1;margin:8px 0 12px;font-weight:500}
+.experience-card p{line-height:1.65;color:#45564a;min-height:80px}
+.experience-card .button-outline{white-space:normal;line-height:1.3;text-align:center;width:100%}
+.delivery-strip{display:grid;grid-template-columns:1.7fr 1fr 1fr auto;gap:24px;align-items:center;background:#e6e9df;padding:35px clamp(22px,5vw,85px);color:#183629}
+.delivery-strip h2{font-family:var(--serif);font-size:30px;line-height:1.12;margin:8px 0}
+.delivery-strip h3{font-size:17px;margin:0 0 7px}.delivery-strip p{font-size:14px;line-height:1.55;margin:0}
+.order-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.order-details label:last-child{grid-column:1/-1}.order-details label{display:grid;gap:6px;font-size:12px;font-weight:600}
+.order-details input,.order-details select{width:100%;min-width:0;padding:12px;border:1px solid #d4d9ce;background:#fffefa;color:#183629;font:inherit}
+.mobile-actions{display:none}
+@media(max-width:1050px){.nav nav{gap:9px}.delivery-strip{grid-template-columns:1fr 1fr}.clips-gallery .clips-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.experiences-grid{grid-template-columns:1fr}.experience-card>img{aspect-ratio:16/10}.experience-card p{min-height:0}.delivery-strip{grid-template-columns:1fr;gap:16px}.mobile-actions{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:38;gap:8px;padding:10px 82px calc(10px + env(safe-area-inset-bottom,0px)) 10px;background:#fffefa;border-top:1px solid #d5dbd2;box-shadow:0 -3px 15px #182d2510}.mobile-actions a{flex:1;text-align:center;display:grid;place-items:center;background:#244c37;color:#fff;font-weight:600;text-decoration:none;min-height:44px;font-size:12px;padding:8px}.mobile-actions a:first-child{background:#e8ece2;color:#244c37}.whatsapp-float{bottom:calc(8px + env(safe-area-inset-bottom,0px));right:12px}.premium-footer{padding-bottom:100px}}
+.hero-experience-link{color:inherit;text-decoration:none}.hero-experience-link:hover{text-decoration:underline}
+.result .request-link{display:block;white-space:normal;margin-top:12px;text-align:center;text-decoration:none}

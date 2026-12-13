@@ -25,13 +25,20 @@ Client names reflect events identified in the business's published portfolio; lo
 - AVSI Foundation: https://back.avsi.org/uploads/eff17c79-a7b1-4e90-a496-a55f2128d9b7_large-4.jpg
 - Uganda Media Centre (official coat of arms displayed on website): https://mediacentre.go.ug/
 
-## Short clips
+## Short films (native website playback)
 
-These are original Lukas Kitchen reels and matching local reel-cover images. The website loads Instagram's public embed only when a visitor selects a clip, and includes the original link. Video quality is controlled by Instagram; the outdoor buffet reel was verified playing at 720×1280 in the browser. Other reel resolutions may vary.
+Four source reels have been downloaded, reviewed and trimmed into silent 720 × 1280 MP4 highlights, keeping the original footage without generative images or edits to appearance. Each video has a still from the corresponding source. The site serves its own media files with HTML5 controls and does not depend on Instagram embedding or send visitors to Instagram to watch.
 
-- Outdoor buffet service: https://www.instagram.com/reel/DeLkoJltnon/ (cover: assets/buffet-service.webp)
-- Wedding hospitality: https://www.instagram.com/reel/Dev7VAsxH8r/ (cover: assets/wedding-service.webp)
-- Breakfast for business: https://www.instagram.com/reel/Deqam8mNr4I/ (cover: assets/corporate-breakfast.webp)
-- Vivo Energy year-end event: https://www.instagram.com/reel/DgoolVcIssA/ (cover: assets/vivo-event.webp)
-- Brunch & sweet moments: https://www.instagram.com/reel/DeiqroHNl12/ (cover: assets/brunch-desserts.webp)
-- Lunchbox ready to go: https://www.instagram.com/reel/DegqZFbRazm/ (cover: assets/takeaway-packaging.webp)
+- assets/videos/outdoor-buffet.mp4 — https://www.instagram.com/reel/DeLkoJltnon/ (15s, outdoor buffet)
+- assets/videos/wedding-service.mp4 — https://www.instagram.com/reel/Dev7VAsxH8r/ (15s, wedding catering)
+- assets/videos/vivo-event.mp4 — https://www.instagram.com/reel/DgoolVcIssA/ (15s, Vivo Energy year-end event)
+- assets/videos/lunchbox.mp4 — https://www.instagram.com/reel/DegqZFbRazm/ (10s, lunchbox); assets/meat-combo.webp is a real frame from this video.
+
+## Additional original menu highlights
+
+- assets/picnic-combo.webp — cropped food photo from Picnic Sunday menu, 24 June 2023: https://www.instagram.com/stories/highlights/17906459471715609/
+- assets/festival-combo.webp — cropped food photo from Blankets & Wine menu, 1 May 2023: https://www.instagram.com/stories/highlights/18215144749236021/
+- assets/mujje-combo.webp — cropped combo photo from Mujje Tulye, April 2023: https://www.instagram.com/stories/highlights/17971602422475513/
+- assets/platter-food.webp — food crop from the pinned platter menu: https://www.instagram.com/lukas_kitchen_ltd/p/DSXD_E_DbcZ/
+
+Older highlight prices are not used as current prices. The three added experiences use enquiry actions.
