@@ -81,3 +81,7 @@ h2 em{color:#647c53}.welcome .welcome-description{max-width:620px;margin:20px au
 @media(max-width:1100px){.nav nav{gap:13px}}
 @media(max-width:850px){.client-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.client-mark{height:95px}}
 @media(max-width:600px){.social-top{gap:10px;padding:8px 16px}.social-top .concept-note{display:none}.header-socials{gap:10px}.header-socials .social-link{font-size:11px}.header-socials .social-link+.social-link{padding-left:10px}.client-grid{gap:10px}.client-card{padding:18px 10px 15px}.client-mark{height:82px}.client-card h3{font-size:13px}.clients-heading{margin-bottom:25px}.clients-section{padding-top:45px;padding-bottom:45px}}
+
+/* Allow all four social destinations to fit on narrow screens. */
+@media(max-width:600px){.social-top{flex-wrap:wrap;justify-content:center;gap:6px}.social-top>span:first-child{font-size:10px}.header-socials{margin:0;justify-content:center;flex-wrap:wrap;gap:9px}.header-socials .social-link+.social-link{padding-left:9px}}
+@media(max-width:390px){.social-top>span:first-child{width:100%;text-align:center}.header-socials{width:100%;gap:8px}}
