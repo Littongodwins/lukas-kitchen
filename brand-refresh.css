@@ -149,3 +149,10 @@ h2 em,.inner-hero h1 em{color:#396229}
  .form-grid label{min-width:0}
 }
 @media(min-width:601px){.catalogue-mobile-picker{display:none}}
+
+/* Keep the hero photograph flush with the full text panel, at every screen size. */
+@media(min-width:601px){
+ .catalogue-hero{position:relative;overflow:hidden;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)}
+ .catalogue-hero>img{position:absolute;top:0;right:0;width:47%;height:100%;max-height:none;min-height:0;object-fit:cover;object-position:50% 66%}
+}
+.luxe-hero .hero-photo img{border-radius:0;margin:0}

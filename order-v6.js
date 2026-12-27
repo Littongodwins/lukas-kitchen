@@ -27,7 +27,9 @@ function renderExtras(p){
 function updateEstimate(preferredTier){
  const p=currentCollection(), count=Number($('#guest-count').value);
  renderExtras(p);
- const matches=p&&Number.isInteger(count)&&count>0?p.prices.filter(t=>count>=t.minimum&&count<=t.maximum):[];
+ const eventDate=$('#event-date').value;
+ const inCataloguePeriod=!eventDate||/^(2026|2027)-/.test(eventDate);
+ const matches=p&&inCataloguePeriod&&Number.isInteger(count)&&count>0?p.prices.filter(t=>count>=t.minimum&&count<=t.maximum):[];
  const previous=typeof preferredTier==='string'?preferredTier:tierSelect.value;
  const chosen=matches.find(t=>t.label===previous)||matches[0];
  const signature=(p?.id||'custom')+':'+matches.map(t=>t.label).join('|');
@@ -40,8 +42,8 @@ function updateEstimate(preferredTier){
  tierField.hidden=!matches.length;
  tierSelect.disabled=!matches.length;
  $('#estimate-price').textContent=chosen?money(chosen.price):'Custom quotation';
- $('#estimate-note').textContent=chosen?'Published '+p.name+' package for '+chosen.label+' guests. '+(p.id==='luxury'?'Final inclusions and transport arrangements are agreed for your event.':'Additional services and transport are quoted separately.'):'For guest counts not listed, request a tailored quotation from Lukas Kitchen.';
- $('#estimate-deposit').textContent=chosen?p.deposit+'% booking deposit on package budget: '+money(chosen.price*p.deposit/100)+(p.deposit===20?'. Bring payment to 50% three weeks before the event; balance on arrival.':p.id==='luxury'?'. Remaining 50% before service begins.':'.'):'';
+ $('#estimate-note').textContent=chosen?'Published '+p.name+' package for '+chosen.label+' guests. '+(p.id==='luxury'?'Final inclusions and transport arrangements are agreed for your event.':'Additional services and transport are quoted separately.'):!inCataloguePeriod?'The published rates cover 2026–2027. Request a tailored quotation for your event date.':'For guest counts not listed, request a tailored quotation from Lukas Kitchen.';
+ $('#estimate-deposit').textContent=chosen?p.deposit+'% booking deposit on package budget: '+money(chosen.price*p.deposit/100)+(p.deposit===20?(p.id==='reception'?'. Bring payment to 50% three weeks before the event; balance on arrival.':'. 50% of the total quotation is due three weeks before the event; balance on arrival.'):p.id==='luxury'?'. Remaining 50% before service begins.':'.'):'';
  return chosen?money(chosen.price)+' ('+chosen.label+' guest package)':'Custom quotation';
 }
 function setFilter(c){filter=c;renderMenu()}
