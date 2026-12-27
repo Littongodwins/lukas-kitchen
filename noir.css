@@ -1,0 +1,82 @@
+/* Lukas Kitchen — dark botanical editorial finish. White is reserved for lettering and logo artwork. */
+:root{
+  color-scheme:dark;--ink:#f0f4ed;--muted:#b7c3b5;--green:#abd77c;--border:#344438;
+  --ivory:#0c120e;--white:#17221a;--brand-black:#0a0f0c;--brand-deep:#132019;
+  --brand-leaf:#9dcc65;--brand-light:#d9ebc9;--brand-dark-green:#a8d477;
+  --night:#0c120e;--forest:#142119;--surface:#19281e;--line:#344438;--leaf:#a8d477;--quiet:#b7c3b5
+}
+body{background:var(--night);color:var(--ink)}
+a,button,input,select,textarea{ -webkit-tap-highlight-color:transparent }
+.eyebrow,.gallery-caption small,.contact-method small,.text-link,h2 em,.inner-hero h1 em,.story-image-band .eyebrow,.corporate h2 em,.short-clips .clips-section-header h2 em{color:var(--leaf)}
+.welcome>p:first-of-type,.section-head p,.food-card p,.welcome .welcome-description,.feature-copy p,.experience-card p,.inner-hero p,.contact-info>p,.value-grid p,.faq-list p,.story-section p,.closing p,.about-preview-copy p,.event-simple p,.clients-heading p,.about-clients p,.clients-disclaimer,.contact-form-card>p,.gallery-dialog-controls>span,.contact-method span{color:var(--quiet)}
+.nav,.social-top,.concept{background:#090e0b;border-color:var(--line)}
+.nav .nav-book,.button,.add,.light-button,.delivery-intro .button,.delivery-hero .button{background:var(--leaf);border-color:var(--leaf);color:#101a0e}
+.button:hover,.add:hover,.light-button:hover,.delivery-intro .button:hover,.delivery-hero .button:hover,.nav .nav-book:hover{background:#c4e69f;color:#101a0e;border-color:#c4e69f}
+.button-outline,.short-clips .button-outline,.hero-secondary,.enlarge{background:transparent;color:#d8eacb;border-color:#647c60}
+.button-outline:hover,.short-clips .button-outline:hover,.hero-secondary:hover,.enlarge:hover{background:#2d4230;color:#f4faef;border-color:var(--leaf)}
+.welcome,.home-gallery,.clients-section,.about-clients,.story-section,.closing,.catalogue-section{background:var(--night);border-color:var(--line)}
+.welcome-line{background:var(--leaf)}
+.feature,.about-preview,.delivery-strip,.faq-section,.experiences-section,.delivery-guide,.inner-hero,.contact-hero,.event-simple{background:var(--forest);color:var(--ink);border-color:var(--line)}
+.food-card,.experience-card,.gallery-item,.contact-form-card,.client-card,.collection-card,.delivery-card,.catalogue-details details{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.food-card img,.gallery-item img,.experience-card img{background:#142019}
+.platter-prices div,.faq-list details,.collection-quote,.catalogue-details,.details-content,fieldset,.total,.cart-line,.contact-method{border-color:var(--line)}
+.event-pills span,.tabs button,.gallery-filters button,.catalogue-tabs button{background:#152119;color:#d7e5d0;border-color:var(--line)}
+.tabs button[aria-selected=true],.gallery-filters button[aria-pressed=true],.catalogue-tabs button[aria-pressed=true]{background:var(--leaf);color:#12200e;border-color:var(--leaf)}
+.quick{background:#203726;color:#edf5e9}.quick>div{border-color:#4a6249}.quick small{color:#c9d7c6}.quick-icon{color:var(--leaf)}
+.premium-footer,.corporate,.short-clips,.story-image-band,.gallery-hero,.delivery-hero,.delivery-intro,.delivery-policy{background:#0a100d;color:var(--ink)}
+.corporate,.delivery-intro,.gallery-hero,.delivery-hero{background:linear-gradient(120deg,#101913,#192c20)}
+.delivery-policy h3,.delivery-intro .eyebrow,.gallery-hero .eyebrow,.delivery-hero .eyebrow{color:var(--leaf)}
+.client-mark{background:#f5f6f0;padding:12px;border-radius:3px}
+.client-mark img{color:#172018}
+.client-source{color:var(--leaf)}
+.delivery-lookup>label,.delivery-name,.delivery-card h2,.delivery-summary-rate,.delivery-rate strong,.delivery-estimate strong,.collection-body h3,.details-content h4,.collection-quote label,.catalogue-mobile-picker,.catalogue-details summary{color:var(--ink)}
+.delivery-summary-rate,.collection-price strong,.catalogue-details summary>span,.catalogue-rates caption,.delivery-search-wrap button,.delivery-estimate a,.details-content p a{color:var(--leaf)}
+.delivery-search-wrap{background:#101b14;border-color:#486049;color:var(--leaf)}
+.delivery-search-wrap input{background:transparent!important;color:var(--ink)!important;border:0!important;box-shadow:none!important}
+.delivery-search-status,.delivery-rate span,.delivery-rate small,.delivery-small,.delivery-estimate span,.collection-body>p,.collection-price>span,.collection-price small,.details-content,#extras-note,.estimate small{color:var(--quiet)}
+.delivery-card-rates{background:var(--line);border-color:var(--line)}
+.delivery-rate,.bulky-rate,.delivery-area-list li,.delivery-small,.delivery-expand,.delivery-no-results,.delivery-estimate,.estimate,.result{background:#111e16;border-color:var(--line);color:var(--ink)}
+.delivery-expand:before,.delivery-expand:after{background:var(--leaf)}
+details[open] .delivery-summary{border-color:var(--line)}
+.drawer,.modal,#gallery-dialog,.clip-dialog{background:#111c15;color:var(--ink);border-color:var(--line)}
+.close,.dialog-close,.clip-close,.qty button{background:#203127;color:var(--ink);border-color:#4a6048}
+input:not([type=checkbox]),select,textarea,.order-details input,.order-details select,.contact-form-card input,.contact-form-card select,.contact-form-card textarea,.collection-quote select,.catalogue-mobile-picker select{background:#0d1811;color:var(--ink);border-color:#486049}
+input::placeholder,textarea::placeholder{color:#9aaa99;opacity:1}
+select option{background:#132017;color:var(--ink)}
+.checks input{accent-color:var(--leaf)}
+.catalogue-rates th{background:#101d15;color:#d7e5d0}
+.catalogue-rates td,.catalogue-rates th{border-color:var(--line)}
+.catalogue-rates button{background:#203326;color:var(--leaf);border-color:#58734e}
+.catalogue-rates button:hover{background:#385138;color:#f1fae8}
+.clip-dialog iframe{background:#0a100d}
+.clip-card{background:#17291e;border-color:#39513a}
+#toast{background:#d7edc2;color:#172414}
+.mobile-actions{background:#0a100d;border-color:var(--line)}
+.mobile-actions a:first-child{background:#25382b;color:#e2eddb}
+.mobile-actions a:last-child{background:var(--leaf);color:#101a0e}
+.whatsapp-float{background:#218143;color:#fff}
+:focus-visible{outline:2px solid #c5ed9d;outline-offset:3px}
+.luxe-hero::after{background:linear-gradient(90deg,#080e0af7 0%,#0b130eea 25%,#0b130eb0 48%,#0b130e10 85%),linear-gradient(0deg,#0a110ce0,transparent 46%)}
+.event-overlay{background:linear-gradient(0deg,#080f0de8,#101c17b0);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.g-preview>div{background:linear-gradient(0deg,#0a100dc9,#0a100d70);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* Accessible, lightweight place suggestions. In flow inside drawers so they remain touch-scrollable. */
+.place-combobox{display:block;position:relative;min-width:0;width:100%;isolation:isolate}
+.place-guide{z-index:5}
+.place-panel{display:block;margin-top:5px;background:#15231a;border:1px solid #527451;box-shadow:0 12px 24px #0005;border-radius:5px;overflow:hidden;color:var(--ink);text-align:left;font-size:14px;line-height:1.35}
+.place-panel[hidden]{display:none!important}
+.place-list{display:block;max-height:min(280px,35vh);overflow:auto;overscroll-behavior:contain}
+.place-option{display:flex;gap:12px;align-items:center;padding:11px 14px;min-height:54px;cursor:pointer;border-bottom:1px solid #314435;font-weight:400}
+.place-option:hover,.place-option[aria-selected=true]{background:#2a4330}
+.place-pin{flex:0 0 28px;height:28px;display:grid;place-items:center;border:1px solid #547550;border-radius:50%;font-size:21px;color:var(--leaf)}
+.place-option-text{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.place-option strong{font-size:15px;color:var(--ink);font-weight:600}
+.place-option small,.place-empty{font-size:12px;color:var(--quiet);line-height:1.4}
+.place-empty{display:block;padding:13px}
+.place-footer{display:block;background:#101b14;padding:12px 14px}
+.place-footer a{display:block;color:var(--leaf);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.place-combobox input{width:100%;min-width:0}
+@media(min-width:701px){.place-guide .place-panel{position:absolute;top:100%;left:0;right:0;margin-top:4px}}
+@media(max-width:850px){.nav nav{background:#0a100d;border-color:var(--line)}.luxe-hero::after{background:linear-gradient(90deg,#080e0ae9,#0b130e83),linear-gradient(0deg,#0a110ced,transparent 60%)}}
+@media(max-width:600px){.place-panel{box-shadow:none}.place-option{padding:10px;min-height:52px}.client-mark{padding:8px}.luxe-hero::after{background:linear-gradient(90deg,#080e0ae5,#0b130e96),linear-gradient(0deg,#0a110ced,transparent 66%)}}
+
+.order-details .order-address{grid-column:1/-1}.place-combobox:focus-within{z-index:6}
