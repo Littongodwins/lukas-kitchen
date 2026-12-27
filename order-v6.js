@@ -89,8 +89,18 @@ const date = Object.fromEntries(today.map(x=>[x.type,x.value]));
 const minimumDate = date.year+'-'+date.month+'-'+date.day;
 $('#event-date').min=minimumDate;$('#order-date').min=minimumDate;
 $('#event-date').addEventListener('change',updateEstimate);
-$('#booking-form').addEventListener('submit',e=>{
+$('#booking-form').addEventListener('submit',async e=>{
  e.preventDefault();
+ const form=e.currentTarget,button=form.querySelector('button[type=submit]'),eventDate=$('#event-date').value;
+ if(button.disabled)return;
+ if(window.LukasBookingCapacity?.checkDate){
+   button.disabled=true;const original=button.textContent;button.textContent='Checking preferred date…';
+   let status;
+   try{status=await window.LukasBookingCapacity.checkDate(eventDate)}catch{status={state:'unknown'}}
+   finally{button.disabled=false;button.textContent=original}
+   if($('#event-date').value!==eventDate)return;
+   if(status.state==='full'||status.state==='past'){$('#event-date').reportValidity();return;}
+ }
  const services=[...document.querySelectorAll('#extra-options input:checked')].map(x=>x.value);
  const message=['Hello Lukas Kitchen! I would like a catering quotation.','','Event: '+$('#event-type').value,'Guests: '+$('#guest-count').value,'Date: '+$('#event-date').value,'Venue: '+$('#venue').value.trim(),'Collection: '+(currentCollection()?.name||'Customized menu'),'Extras: '+(services.join(', ')||'None selected'),'Published package budget: '+updateEstimate(),...(currentCollection()?['Booking terms: '+currentCollection().terms.join(' ')]:[]),'','Please share the final quotation and availability.'].join('\n');
  sendRequest(message,'#quote-summary','Open WhatsApp again');

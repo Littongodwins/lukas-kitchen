@@ -1,0 +1,78 @@
+/* A little soft stone and ivory gives the darker brand room to breathe. */
+:root{--stone:#e9ebe5;--paper:#f3f4ef;--stone-ink:#17251b;--stone-muted:#435347;--stone-line:#d0d8cc;--stone-green:#365a2b}
+.welcome{
+ color:var(--stone-ink);background:linear-gradient(135deg,var(--paper),var(--stone));
+ border-color:var(--stone-line);padding-block:clamp(38px,5vw,65px)
+}
+.welcome>p:first-of-type,.welcome .welcome-description{color:var(--stone-muted)}
+.welcome h2 em,.welcome .text-link{color:var(--stone-green)}
+.welcome-line{background:var(--stone-green)}
+/* Light cards sit within dark sections rather than turning the entire site white. */
+.food-card,.experience-card,.gallery-item{
+ background:var(--paper);color:var(--stone-ink);border-color:var(--stone-line);
+}
+.food-card p,.experience-card p,.gallery-caption small{color:var(--stone-muted)}
+.food-card .eyebrow,.experience-card .eyebrow{color:var(--stone-green)}
+.food-card .button-outline,.experience-card .button-outline,.gallery-item .enlarge{
+ background:transparent;border-color:#81987b;color:#294923
+}
+.food-card .button-outline:hover,.experience-card .button-outline:hover,.gallery-item .enlarge:hover{background:#dce7d6;color:#1c3218}
+.food-card .add,.food-card .button,.experience-card .button{background:#24472b;border-color:#24472b;color:#f5faef}
+.food-card .add:hover,.food-card .button:hover,.experience-card .button:hover{background:#36613e;border-color:#36613e;color:white}
+.food-card .food-price,.food-card .price,.food-card .food-bottom strong{color:var(--stone-ink)}
+/* Compact light feature sections are separate from the dark hero and footer. */
+.delivery-strip,.story-section{background:var(--stone);color:var(--stone-ink)}
+.delivery-strip .eyebrow,.story-section .eyebrow,.delivery-strip h2 em,.story-section h2 em,.delivery-strip .text-link,.story-section .text-link{color:var(--stone-green)}
+.delivery-strip p,.story-section p,.story-section .story-lead,.delivery-strip .section-head p{color:var(--stone-muted)}
+.delivery-strip .button-outline{color:var(--stone-green);border-color:#81987b}
+.delivery-strip .button-outline:hover{background:#d7e4d1;color:#243e22}
+.delivery-strip .button{background:#25482d;border-color:#25482d;color:#fff}
+.delivery-strip .button:hover{background:#38643d;border-color:#38643d}
+/* A brighter form and catalogue panel make reading details and booking easier. */
+.contact-form-card,.collection-body{color:var(--stone-ink);background:var(--paper);border-color:var(--stone-line);color-scheme:light}
+.contact-form-card h2,.collection-body h3,.collection-quote label{color:var(--stone-ink)}
+.contact-form-card>p,.collection-body>p,.collection-price>span,.collection-price small{color:var(--stone-muted)}
+.contact-form-card input,.contact-form-card select,.contact-form-card textarea,.collection-quote select{
+ background:#fff;color:var(--stone-ink);border-color:#aebcaf;box-shadow:none;color-scheme:light
+}
+.contact-form-card input::placeholder,.contact-form-card textarea::placeholder{color:#647167}
+.collection-quote select option{background:#fff;color:#17251b}
+.collection-quote{border-color:var(--stone-line)}
+.collection-price strong{color:var(--stone-green)}
+.contact-form-card .button,.collection-body .button{background:#25482d;border-color:#25482d;color:#fff}
+.contact-form-card .button:hover,.collection-body .button:hover{background:#38643d;border-color:#38643d}
+.contact-form-card .result{background:#e3ebdf;color:var(--stone-ink);border-color:#bfcfba}
+.contact-form-card .result a{color:var(--stone-green)}
+.welcome :focus-visible,.food-card :focus-visible,.experience-card :focus-visible,.contact-form-card :focus-visible,.collection-body :focus-visible,.gallery-item :focus-visible,.delivery-strip :focus-visible{outline:2px solid #38663b}
+
+/* Compact calendar: booked days are crossed out, alternatives are selectable. */
+.booking-availability{grid-column:1/-1;min-width:0;padding:12px 14px;background:#17291d;border:1px solid #3e5b42;border-radius:4px}
+.availability-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.availability-top p{margin:0;font-size:13px;color:#cbd9c6;line-height:1.45}
+.availability-top p[data-state=full]{color:#f5b7a7;font-weight:600}
+.availability-top p[data-state=open]{color:#c9e5ac}
+.availability-top p[data-state=past]{color:#f5b7a7}
+#availability-toggle{flex-shrink:0;border:1px solid #65855c;background:#213b28;color:#e1f1da;padding:9px 11px;cursor:pointer;border-radius:3px;font:inherit;font-size:12px;font-weight:600}
+#availability-toggle:hover,.availability-chip:hover{background:#3b5938;color:#fff}
+#availability-calendar[hidden],#availability-alternatives[hidden]{display:none}
+#availability-calendar{margin-top:14px;border-top:1px solid #486048;padding-top:10px}
+.availability-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.availability-nav button{border:1px solid #4b6649;background:#101d15;color:#e8f3e2;min-width:38px;height:38px;font-size:25px;line-height:1;cursor:pointer;border-radius:3px}
+.availability-nav button:disabled{opacity:.3;cursor:default}
+.availability-nav strong{font-size:14px}
+.availability-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.availability-weekday{font-size:12px;text-align:center;padding:5px;color:#b8c9b4}
+.availability-day{min-height:40px;border:1px solid #4f694d;background:#182b1c;color:#e6f0df;cursor:pointer;border-radius:3px;font-size:14px}
+.availability-day[data-state=open]{background:#2b4c2c;border-color:#698e56;color:#e4f7cb}
+.availability-day[data-state=unknown]{background:#142019;border-color:#3e5141}
+.availability-day[data-state=full]{color:#8a9690;background:#252d26;border-color:#363e37;text-decoration:line-through;cursor:not-allowed}
+.availability-day[data-state=past]{color:#6f7a73;background:transparent;border-color:transparent;cursor:not-allowed}
+.availability-day[aria-current=date]{outline:2px solid #c5e89b;outline-offset:1px}
+.availability-day:not(:disabled):hover{background:#4b6840}
+.availability-legend{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:11px;color:#c3d1c0;margin:10px 0 0}
+#availability-alternatives{margin-top:10px}
+#availability-alternatives>p{margin:0 0 7px;font-weight:600;font-size:13px;color:#e3efd9}
+.availability-chips{display:flex;flex-wrap:wrap;gap:6px}
+.availability-chip{min-height:36px;padding:7px 10px;border:1px solid #65855c;background:#223b26;color:#e8f4e0;font-size:12px;font-weight:600;border-radius:3px;cursor:pointer}
+#availability-alternatives small{display:block;color:#b8c9b4;margin-top:6px;font-size:12px}
+@media(max-width:480px){.booking-availability{padding:10px}.availability-top{align-items:flex-start;flex-direction:column;gap:8px}.availability-grid{gap:3px}.availability-day{min-height:36px;padding:0}.availability-legend{font-size:11px}}
