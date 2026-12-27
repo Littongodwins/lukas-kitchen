@@ -9,3 +9,5 @@ Open index.html or serve the folder via an HTTP server. Keep the relative file s
 - For media origins, see PHOTO-SOURCES.md.
 - Delivery rates: dedicated delivery.html page with nine published corridors, individual/bulky and further-area rates. Checkout includes selected corridor, package size, rate guidance and preferred address in the WhatsApp order.
 - If an API endpoint is configured in booking-capacity.json, it must return confirmedCounts (date-to-count), trackedFrom, trackedThrough and updatedAt. The service must atomically reject a sixth confirmed booking and support cancellations. The public site checks again before opening WhatsApp. Never put administrator credentials or customer data in this public file.
+
+- Live booking register: https://lukas-kitchen-booking-register.godwin-1995.chatgpt.site/admin (only approved signed-in management can confirm or cancel). Enter existing confirmed future events before marking the calendar up to date.
