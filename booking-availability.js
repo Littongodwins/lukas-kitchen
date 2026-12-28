@@ -39,35 +39,36 @@
   let schedule=initial,month=localToday().slice(0,7)+'-01',loading=false,lastCheck=0,inflight=null;
   const fmt=(s,opts)=>new Intl.DateTimeFormat('en-UG',{timeZone:'UTC',...opts}).format(asDate(s));
   const current=()=>getStatus(schedule,dateInput.value);
-  function select(date){dateInput.value=date;dateInput.dispatchEvent(new Event('change',{bubbles:true}));month=date.slice(0,7)+'-01';calendar.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='View calendar';dateInput.focus({preventScroll:true})}
+  function dateLabel(){return validISO(dateInput.value)?fmt(dateInput.value,{weekday:'short',day:'numeric',month:'long',year:'numeric'}):'Choose event date'}
+  function select(date){dateInput.value=date;dateInput.dispatchEvent(new Event('change',{bubbles:true}));month=date.slice(0,7)+'-01';calendar.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent=dateLabel();toggle.focus({preventScroll:true})}
   function showAlternatives(date){
     suggestions.replaceChildren();
-    if(!validISO(date)||current().state!=='full'){suggestions.hidden=true;return;}
+    if(!validISO(date)||getStatus(schedule,date).state!=='full'){suggestions.hidden=true;return;}
     const dates=alternatives(schedule,date);
     if(!dates.length){suggestions.hidden=true;return;}
     const p=document.createElement('p');p.textContent='Try another date';suggestions.append(p);
     const list=document.createElement('div');list.className='availability-chips';
     for(const d of dates){const b=document.createElement('button');b.type='button';b.className='availability-chip';b.textContent=fmt(d.date,{weekday:'short',day:'numeric',month:'short'});b.setAttribute('aria-label',b.textContent+(d.state==='open'?' — '+d.remaining+' slots shown':' — request availability'));b.addEventListener('click',()=>select(d.date));list.append(b)}
     suggestions.append(list);
-    if(dates.some(d=>d.state==='unknown')){const note=document.createElement('small');note.textContent='Dates without published counts can be requested for confirmation.';suggestions.append(note)}
+    if(dates.some(d=>d.state==='unknown')){const note=document.createElement('small');note.textContent='Our Customer Care Team will confirm dates shown as request availability.';suggestions.append(note)}
     suggestions.hidden=false;
   }
   function renderStatus(){
     dateInput.setCustomValidity('');
     const date=dateInput.value;
     if(loading&&!lastCheck){message.textContent='Checking the booking calendar…';message.dataset.state='unknown';return;}
-    if(!date){message.textContent='Up to 5 catering events per day. Choose a date to check availability.';message.dataset.state='unknown';suggestions.hidden=true;return;}
+    if(!date){message.textContent='Select your preferred event date. Our Customer Care Team will assist with confirmation.';message.dataset.state='unknown';suggestions.hidden=true;return;}
     const status=current();
     message.dataset.state=status.state;
     if(status.state==='full'){
-      message.textContent='Fully booked — all 5 catering slots are taken. Please select a different date.';
+      message.textContent='This date is fully booked. Please choose an alternative below.';
       dateInput.setCustomValidity('This date is fully booked. Choose another event date.');
     }else if(status.state==='past'){
       message.textContent='Please choose today or a future event date.';
       dateInput.setCustomValidity('Choose a current or future event date.');
     }else if(status.state==='open'){
-      message.textContent=status.remaining===1?'Calendar shows 1 remaining event slot. Final booking is confirmed by our team.':'Calendar shows '+status.remaining+' remaining event slots. Final booking is confirmed by our team.';
-    }else message.textContent='Date selected. Our catering team will confirm availability (maximum 5 events daily).';
+      message.textContent=status.remaining===1?'Only 1 event slot remains. Our Customer Care Team will confirm your booking.':''+status.remaining+' event slots available. Our Customer Care Team will confirm your booking.';
+    }else message.textContent='Date selected. Our Customer Care Team will get back to you to confirm availability.';
     showAlternatives(date);
   }
   function renderCalendar(){
@@ -80,10 +81,10 @@
     for(let i=1;i<=end;i++){
       const iso=month.slice(0,8)+String(i).padStart(2,'0'),status=getStatus(schedule,iso,today);
       const b=document.createElement('button');b.type='button';b.className='availability-day';b.dataset.state=status.state;
-      b.textContent=String(i);b.disabled=status.state==='past'||status.state==='full';
+      b.textContent=String(i);b.disabled=status.state==='past';if(status.state==='full')b.setAttribute('aria-disabled','true');
       b.setAttribute('aria-label',fmt(iso,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+', '+(status.state==='full'?'fully booked':status.state==='past'?'past date':status.state==='open'?status.remaining+' slots shown':'request date'));
       if(iso===dateInput.value)b.setAttribute('aria-current','date');
-      b.addEventListener('click',()=>select(iso));grid.append(b);
+      b.addEventListener('click',()=>{if(status.state==='full'){message.textContent='This date is fully booked. Please choose an alternative below.';message.dataset.state='full';showAlternatives(iso);return;}select(iso)});grid.append(b);
     }
   }
   function moveMonth(delta){
@@ -109,11 +110,12 @@
     return inflight;
   }
   dateInput.addEventListener('change',()=>{if(validISO(dateInput.value))month=dateInput.value.slice(0,7)+'-01';renderStatus();if(!calendar.hidden)renderCalendar();refresh()});
-  toggle.addEventListener('click',()=>{const open=calendar.hidden;calendar.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'Hide calendar':'View calendar';if(open){month=(validISO(dateInput.value)?dateInput.value:localToday()).slice(0,7)+'-01';renderCalendar();refresh(true)}});
+  toggle.addEventListener('click',()=>{const open=calendar.hidden;calendar.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'Close calendar':dateLabel();if(open){month=(validISO(dateInput.value)?dateInput.value:localToday()).slice(0,7)+'-01';renderCalendar();refresh(true)}});
   prev.addEventListener('click',()=>moveMonth(-1));next.addEventListener('click',()=>moveMonth(1));
   // Check again at handoff. This is an availability guide, never a booking reservation.
   window.LukasBookingCapacity.checkDate=async(date)=>{await refresh(true);return getStatus(schedule,date)};
   window.LukasBookingCapacity.refresh=refresh;
+  window.LukasBookingCapacity.requireDate=()=>{if(!validISO(dateInput.value)){message.textContent='Please select your event date.';message.dataset.state='past';if(calendar.hidden)toggle.click();toggle.focus();return false}return true;};
   dateInput.addEventListener('focus',()=>refresh());
   renderStatus();
   refresh();

@@ -85,14 +85,14 @@ const whatsapp = msg => 'https://wa.me/256783838547?text='+encodeURIComponent(ms
 function sendRequest(summary,selector,reference){
  const target=$(selector);target.replaceChildren();
  const title=document.createElement('strong');title.textContent='Request received — '+reference;
- const note=document.createElement('p');note.textContent='Lukas Kitchen can now see your request. Continue to WhatsApp to discuss confirmation and payment.';
+ const note=document.createElement('p');note.textContent='Thank you. Our Customer Care Team has received your request and will get back to you. You may continue on WhatsApp for assistance.';
  const link=document.createElement('a');link.href=whatsapp('Reference: '+reference+'\n'+summary);link.target='_blank';link.rel='noopener noreferrer';link.className='button wide request-link';link.textContent='Continue to WhatsApp';
  target.append(title,note,link);target.hidden=false;target.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function requestError(selector,msg){
  const target=$(selector);target.textContent=msg;target.hidden=false;target.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
-function contactFields(prefix){const name=$('#'+prefix+'-name'),phone=$('#'+prefix+'-phone');name.setCustomValidity(name.value.trim()?'':'Enter your name.');phone.setCustomValidity(/^\+?\d{7,15}$/.test(phone.value.trim().replace(/[\s()-]/g,''))?'':'Enter a valid contact number.');for(const field of [name,phone])if(!field.reportValidity())return null;return {customer:name.value.trim(),phone:phone.value.trim()}}
+function contactFields(prefix){const name=$('#'+prefix+'-name'),phone=$('#'+prefix+'-phone'),email=$('#'+prefix+'-email');name.setCustomValidity(name.value.trim()?'':'Enter your name.');phone.setCustomValidity(/^\+?\d{7,15}$/.test(phone.value.trim().replace(/[\s()-]/g,''))?'':'Enter a valid contact number.');for(const field of [name,phone,email])if(!field.reportValidity())return null;return {customer:name.value.trim(),phone:phone.value.trim(),email:email.value.trim()}}
 for(const id of ['order-name','order-phone','booking-name','booking-phone'])$('#'+id).addEventListener('input',e=>e.target.setCustomValidity(''));
 const today = new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
 const date = Object.fromEntries(today.map(x=>[x.type,x.value]));
@@ -102,10 +102,10 @@ $('#event-date').addEventListener('change',updateEstimate);
 $('#booking-form').addEventListener('submit',async e=>{
  e.preventDefault();
  const button=e.currentTarget.querySelector('button[type=submit]'),eventDate=$('#event-date').value;
- if(button.disabled)return;const contact=contactFields('booking');if(!contact)return;
+ if(button.disabled)return;if(!window.LukasBookingCapacity?.requireDate())return;const contact=contactFields('booking');if(!contact)return;
  button.disabled=true;const original=button.textContent;button.textContent='Saving request…';
  try{
-  if(window.LukasBookingCapacity?.checkDate){const status=await window.LukasBookingCapacity.checkDate(eventDate);if($('#event-date').value!==eventDate)return;if(status.state==='full'||status.state==='past'){$('#event-date').reportValidity();return;}}
+  if(window.LukasBookingCapacity?.checkDate){const status=await window.LukasBookingCapacity.checkDate(eventDate);if($('#event-date').value!==eventDate)return;if(status.state==='full'||status.state==='past'){document.getElementById('availability-toggle').focus();return;}}
   const services=[...document.querySelectorAll('#extra-options input:checked')].map(x=>x.value),p=currentCollection(),guests=Number($('#guest-count').value);
   const tier=!tierSelect.disabled?p?.prices.find(t=>t.label===tierSelect.value&&guests>=t.minimum&&guests<=t.maximum):null;
   const data={...contact,date:eventDate,eventType:$('#event-type').value,guests,venue:$('#venue').value.trim(),collection:p?.id||'custom',tier:tier?.label||null,expectedPrice:tier?.price??null,extras:services};

@@ -14,3 +14,5 @@ Open index.html or serve the folder via an HTTP server. Keep the relative file s
 
 Operations dashboard: https://lukas-kitchen-booking-register.godwin-1995.chatgpt.site/admin
 The website reads live menus and catering package prices from the shared service. Customer order and catering request forms submit a pending record and display its reference; the customer can then continue on WhatsApp. Price snapshots are validated server-side. Staff manage order status, confirmed events, menu availability, item descriptions, and catering menu and tier prices. Direct WhatsApp or phone orders can be added manually by staff.
+
+Booking update: use the single availability calendar to choose a catering date. A maximum of five confirmed events can be recorded per day. Customers receive a unique enquiry reference and provide an email address for documents. Staff issue final quotations and record verified payments in the protected dashboard; PDF links can be shared manually through WhatsApp or email. Automatic transactional email is prepared but requires authorized sender credentials.
