@@ -11,3 +11,6 @@ Open index.html or serve the folder via an HTTP server. Keep the relative file s
 - If an API endpoint is configured in booking-capacity.json, it must return confirmedCounts (date-to-count), trackedFrom, trackedThrough and updatedAt. The service must atomically reject a sixth confirmed booking and support cancellations. The public site checks again before opening WhatsApp. Never put administrator credentials or customer data in this public file.
 
 - Live booking register: https://lukas-kitchen-booking-register.godwin-1995.chatgpt.site/admin (only approved signed-in management can confirm or cancel). Enter existing confirmed future events before marking the calendar up to date.
+
+Operations dashboard: https://lukas-kitchen-booking-register.godwin-1995.chatgpt.site/admin
+The website reads live menus and catering package prices from the shared service. Customer order and catering request forms submit a pending record and display its reference; the customer can then continue on WhatsApp. Price snapshots are validated server-side. Staff manage order status, confirmed events, menu availability, item descriptions, and catering menu and tier prices. Direct WhatsApp or phone orders can be added manually by staff.

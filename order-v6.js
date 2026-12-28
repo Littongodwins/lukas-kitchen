@@ -1,10 +1,15 @@
-const meals=[{id:'combo',name:'Meat combo lunchbox',price:35000,desc:'Grilled chicken, sliced beef, pilau, gonja, chapati, wedges, gravy and juice.',img:'lunchbox-food-hd.webp',category:'meals'},{id:'goat',name:'Goat pilau',price:35000,desc:'Goat pilau served with gravy, salad and juice.',img:'traditional-buffet.webp',category:'meals'},{id:'smaller',name:'Everyday lunchbox',price:30000,desc:'A smaller chicken and beef meal with sides, gravy and juice.',img:'lunchbox-food-hd.webp',category:'meals'},{id:'6',name:'Shareable platter · 6 people',price:210000,desc:'Sharing trays for six guests. Chicken, chapati, plantain and rice feature in our platter menu.',img:'group-meal-hd.webp',category:'platters'},{id:'12',name:'Shareable platter · 10–13 people',price:350000,desc:'Generous sharing trays for your family and friends.',img:'group-meal-hd.webp',category:'platters'},{id:'20',name:'Shareable platter · 20 people',price:650000,desc:'Prepared for larger group celebrations. No buffet setup.',img:'group-meal-hd.webp',category:'platters'},{id:'30',name:'Shareable platter · 30 people',price:820000,desc:'Bulk food for group gatherings and office meals.',img:'group-meal-hd.webp',category:'platters'},{id:'50',name:'Shareable platter · 50 people',price:1250000,desc:'Large-format sharing package. Delivery or pickup.',img:'group-meal-hd.webp',category:'platters'},{id:'breakfast',name:'Corporate breakfast snack pack',price:15000,desc:'Chicken thigh, beef samosa, breakfast potatoes and chapati roll. Minimum 30 packs.',img:'corporate-breakfast.webp',category:'specials',min:30},{id:'visit',name:'School visiting-day lunchbox',price:35000,desc:'Lunchbox for school visiting days. Place your order ahead of time.',img:'lunchbox-food-hd.webp',category:'specials'},{id:'eid',name:'Holiday meat combo',price:35000,desc:'A festive meat combo for holiday celebrations.',img:'lunchbox-food-hd.webp',category:'specials'}];
+(async()=>{
+await window.LukasCatalogReady;
+const esc=window.LukasLive.escape;
+const meals=window.LUKAS_MEALS||[{id:'combo',name:'Meat combo lunchbox',price:35000,desc:'Grilled chicken, sliced beef, pilau, gonja, chapati, wedges, gravy and juice.',img:'lunchbox-food-hd.webp',category:'meals'},{id:'goat',name:'Goat pilau',price:35000,desc:'Goat pilau served with gravy, salad and juice.',img:'traditional-buffet.webp',category:'meals'},{id:'smaller',name:'Everyday lunchbox',price:30000,desc:'A smaller chicken and beef meal with sides, gravy and juice.',img:'lunchbox-food-hd.webp',category:'meals'},{id:'6',name:'Shareable platter · 6 people',price:210000,desc:'Sharing trays for six guests. Chicken, chapati, plantain and rice feature in our platter menu.',img:'group-meal-hd.webp',category:'platters'},{id:'12',name:'Shareable platter · 10–13 people',price:350000,desc:'Generous sharing trays for your family and friends.',img:'group-meal-hd.webp',category:'platters'},{id:'20',name:'Shareable platter · 20 people',price:650000,desc:'Prepared for larger group celebrations. No buffet setup.',img:'group-meal-hd.webp',category:'platters'},{id:'30',name:'Shareable platter · 30 people',price:820000,desc:'Bulk food for group gatherings and office meals.',img:'group-meal-hd.webp',category:'platters'},{id:'50',name:'Shareable platter · 50 people',price:1250000,desc:'Large-format sharing package. Delivery or pickup.',img:'group-meal-hd.webp',category:'platters'},{id:'breakfast',name:'Corporate breakfast snack pack',price:15000,desc:'Chicken thigh, beef samosa, breakfast potatoes and chapati roll. Minimum 30 packs.',img:'corporate-breakfast.webp',category:'specials',min:30},{id:'visit',name:'School visiting-day lunchbox',price:35000,desc:'Lunchbox for school visiting days. Place your order ahead of time.',img:'lunchbox-food-hd.webp',category:'specials'},{id:'eid',name:'Holiday meat combo',price:35000,desc:'A festive meat combo for holiday celebrations.',img:'lunchbox-food-hd.webp',category:'specials'}];
 const money=n=>'UGX '+n.toLocaleString('en-UG');let cart={};try{cart=JSON.parse(localStorage.getItem('lukas-concept-cart')||'{}')}catch{};let filter='meals';const $=s=>document.querySelector(s);let lastFocus=null;const collections=window.LUKAS_CATERING||[];
-function renderMenu(){const list=meals.filter(m=>m.category===filter);$('#menu-grid').innerHTML=list.map(m=>`<article class="food-card"><img src="assets/${m.img}" loading="lazy" decoding="async" alt="Lukas Kitchen food and catering"><div class="food-body"><h3>${m.name}</h3><p>${m.desc}</p><div class="food-bottom"><b>${money(m.price)}${m.min?' / pack':''}</b><button class="add" data-add="${m.id}">Add to bag</button></div></div></article>`).join('');document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.filter===filter)))}
+const collectionSelect=$("#menu-type");for(const opt of collectionSelect.options){const p=collections.find(x=>x.id===opt.value);if(p)opt.textContent=p.name;}
+for(const [id,n] of Object.entries(cart)){const m=meals.find(x=>x.id===id);if(!m||!Number.isSafeInteger(n)||n<(m.min||1)||n>1000)delete cart[id];}
+function renderMenu(){const list=meals.filter(m=>m.category===filter);$('#menu-grid').innerHTML=list.map(m=>`<article class="food-card"><img src="assets/${esc(m.img)}" loading="lazy" decoding="async" alt="Lukas Kitchen food and catering"><div class="food-body"><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p><div class="food-bottom"><b>${money(m.price)}${m.min>1?' / pack':''}</b><button class="add" data-add="${esc(m.id)}">Add to bag</button></div></div></article>`).join('');document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.filter===filter)))}
 function save(){try{localStorage.setItem('lukas-concept-cart',JSON.stringify(cart))}catch{};renderCart()}
 function toast(msg){const x=$('#toast');x.textContent=msg;x.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>x.classList.remove('show'),2200)}
-function add(id){const m=meals.find(x=>x.id===id);if(!m)return;cart[id]=(cart[id]||0)+(cart[id]?1:m.min||1);save();toast(m.name+' added to bag')}
-function renderCart(){let sum=0,qty=0;const rows=Object.entries(cart).filter(([id,n])=>n>0&&meals.some(m=>m.id===id)).map(([id,n])=>{const m=meals.find(x=>x.id===id);sum+=m.price*n;qty+=n;return `<div class="cart-line"><img src="assets/${m.img}" alt=""><div class="detail"><b>${m.name}</b><small>${money(m.price*n)}</small></div><div class="qty"><button data-qty="${id}" data-delta="-1" aria-label="Decrease ${m.name}">−</button><span>${n}</span><button data-qty="${id}" data-delta="1" aria-label="Increase ${m.name}">+</button></div><button class="close" data-remove="${id}" aria-label="Remove ${m.name}">×</button></div>`}).join('');$('#cart-count').textContent=qty;$('#cart-items').innerHTML=rows||'<p class="empty">Your bag is empty. Explore the menu and add a meal or platter.</p>';$('#cart-total').textContent=money(sum);$('#review-order').disabled=!qty;$('#review-order').style.opacity=qty?1:0.5;$('#order-summary').hidden=true;updateDelivery()}
+function add(id){const m=meals.find(x=>x.id===id);if(!m)return;cart[id]=Math.min(1000,(cart[id]||0)+(cart[id]?1:m.min||1));save();toast(m.name+' added to bag')}
+function renderCart(){let sum=0,qty=0;const rows=Object.entries(cart).filter(([id,n])=>n>0&&meals.some(m=>m.id===id)).map(([id,n])=>{const m=meals.find(x=>x.id===id);sum+=m.price*n;qty+=n;return `<div class="cart-line"><img src="assets/${esc(m.img)}" alt=""><div class="detail"><b>${esc(m.name)}</b><small>${money(m.price*n)}</small></div><div class="qty"><button data-qty="${esc(id)}" data-delta="-1" aria-label="Decrease ${esc(m.name)}">−</button><span>${n}</span><button data-qty="${esc(id)}" data-delta="1" aria-label="Increase ${esc(m.name)}">+</button></div><button class="close" data-remove="${esc(id)}" aria-label="Remove ${esc(m.name)}">×</button></div>`}).join('');$('#cart-count').textContent=qty;$('#cart-items').innerHTML=rows||'<p class="empty">Your bag is empty. Explore the menu and add a meal or platter.</p>';$('#cart-total').textContent=money(sum);$('#review-order').disabled=!qty;$('#review-order').style.opacity=qty?1:0.5;$('#order-summary').hidden=true;updateDelivery()}
 function openModal(kind,event,packageId){lastFocus=document.activeElement;$('#modal-overlay').hidden=false;$('#cart-drawer').hidden=kind!=='cart';$('#booking-modal').hidden=kind!=='booking';document.body.style.overflow='hidden';if(kind==='cart'){renderCart();$('#cart-drawer .close').focus()}else{if(event)$('#event-type').value=event;if(packageId&&[...$('#menu-type').options].some(o=>o.value===packageId))$('#menu-type').value=packageId;$('#quote-summary').hidden=true;updateEstimate();$('#booking-modal .close').focus()}}
 function closeModal(){$('#modal-overlay').hidden=true;$('#cart-drawer').hidden=true;$('#booking-modal').hidden=true;document.body.style.overflow='';lastFocus?.focus()}
 let activeCollectionId=null;
@@ -77,13 +82,18 @@ fulfilment.addEventListener('change',updateDelivery);
 zoneSelect.addEventListener('change',updateDelivery);
 sizeSelect.addEventListener('change',()=>{manuallySized=true;updateDelivery()});
 const whatsapp = msg => 'https://wa.me/256783838547?text='+encodeURIComponent(msg);
-function sendRequest(summary, selector, label){
- const target=$(selector);
- target.textContent=summary;
- const link=document.createElement('a');link.href=whatsapp(summary);link.target='_blank';link.rel='noopener noreferrer';link.className='button wide request-link';link.textContent=label;
- target.append(document.createElement('br'),link);target.hidden=false;
- window.open(link.href,'_blank','noopener,noreferrer');
+function sendRequest(summary,selector,reference){
+ const target=$(selector);target.replaceChildren();
+ const title=document.createElement('strong');title.textContent='Request received — '+reference;
+ const note=document.createElement('p');note.textContent='Lukas Kitchen can now see your request. Continue to WhatsApp to discuss confirmation and payment.';
+ const link=document.createElement('a');link.href=whatsapp('Reference: '+reference+'\n'+summary);link.target='_blank';link.rel='noopener noreferrer';link.className='button wide request-link';link.textContent='Continue to WhatsApp';
+ target.append(title,note,link);target.hidden=false;target.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
+function requestError(selector,msg){
+ const target=$(selector);target.textContent=msg;target.hidden=false;target.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function contactFields(prefix){const name=$('#'+prefix+'-name'),phone=$('#'+prefix+'-phone');name.setCustomValidity(name.value.trim()?'':'Enter your name.');phone.setCustomValidity(/^\+?\d{7,15}$/.test(phone.value.trim().replace(/[\s()-]/g,''))?'':'Enter a valid contact number.');for(const field of [name,phone])if(!field.reportValidity())return null;return {customer:name.value.trim(),phone:phone.value.trim()}}
+for(const id of ['order-name','order-phone','booking-name','booking-phone'])$('#'+id).addEventListener('input',e=>e.target.setCustomValidity(''));
 const today = new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
 const date = Object.fromEntries(today.map(x=>[x.type,x.value]));
 const minimumDate = date.year+'-'+date.month+'-'+date.day;
@@ -91,27 +101,37 @@ $('#event-date').min=minimumDate;$('#order-date').min=minimumDate;
 $('#event-date').addEventListener('change',updateEstimate);
 $('#booking-form').addEventListener('submit',async e=>{
  e.preventDefault();
- const form=e.currentTarget,button=form.querySelector('button[type=submit]'),eventDate=$('#event-date').value;
- if(button.disabled)return;
- if(window.LukasBookingCapacity?.checkDate){
-   button.disabled=true;const original=button.textContent;button.textContent='Checking preferred date…';
-   let status;
-   try{status=await window.LukasBookingCapacity.checkDate(eventDate)}catch{status={state:'unknown'}}
-   finally{button.disabled=false;button.textContent=original}
-   if($('#event-date').value!==eventDate)return;
-   if(status.state==='full'||status.state==='past'){$('#event-date').reportValidity();return;}
- }
- const services=[...document.querySelectorAll('#extra-options input:checked')].map(x=>x.value);
- const message=['Hello Lukas Kitchen! I would like a catering quotation.','','Event: '+$('#event-type').value,'Guests: '+$('#guest-count').value,'Date: '+$('#event-date').value,'Venue: '+$('#venue').value.trim(),'Collection: '+(currentCollection()?.name||'Customized menu'),'Extras: '+(services.join(', ')||'None selected'),'Published package budget: '+updateEstimate(),...(currentCollection()?['Booking terms: '+currentCollection().terms.join(' ')]:[]),'','Please share the final quotation and availability.'].join('\n');
- sendRequest(message,'#quote-summary','Open WhatsApp again');
+ const button=e.currentTarget.querySelector('button[type=submit]'),eventDate=$('#event-date').value;
+ if(button.disabled)return;const contact=contactFields('booking');if(!contact)return;
+ button.disabled=true;const original=button.textContent;button.textContent='Saving request…';
+ try{
+  if(window.LukasBookingCapacity?.checkDate){const status=await window.LukasBookingCapacity.checkDate(eventDate);if($('#event-date').value!==eventDate)return;if(status.state==='full'||status.state==='past'){$('#event-date').reportValidity();return;}}
+  const services=[...document.querySelectorAll('#extra-options input:checked')].map(x=>x.value),p=currentCollection(),guests=Number($('#guest-count').value);
+  const tier=!tierSelect.disabled?p?.prices.find(t=>t.label===tierSelect.value&&guests>=t.minimum&&guests<=t.maximum):null;
+  const data={...contact,date:eventDate,eventType:$('#event-type').value,guests,venue:$('#venue').value.trim(),collection:p?.id||'custom',tier:tier?.label||null,expectedPrice:tier?.price??null,extras:services};
+  const result=await window.LukasLive.submit('booking',data);
+  const message=['Hello Lukas Kitchen! I would like a catering quotation.','Customer: '+contact.customer,'Event: '+data.eventType,'Guests: '+guests,'Date: '+eventDate,'Venue: '+data.venue,'Collection: '+(p?.name||'Customized menu'),'Extras: '+(services.join(', ')||'None selected'),'Published package budget: '+updateEstimate(),'Please share the final quotation and availability.'].join('\n');
+  sendRequest(message,'#quote-summary',result.reference);
+ }catch(e){if(e.code==='FULL')await window.LukasBookingCapacity?.refresh(true);requestError('#quote-summary',e.name==='AbortError'?'Connection timed out. Please try again. Your request reference is retained for retries.':e.message)}
+ finally{button.disabled=false;button.textContent=original}
 });
-$('#review-order').addEventListener('click',()=>{
- const rows=Object.entries(cart).filter(([id,n])=>Number.isFinite(n)&&n>0&&meals.some(m=>m.id===id)).map(([id,n])=>{const m=meals.find(x=>x.id===id);return n+' × '+m.name+' — '+money(n*m.price)});
- if(!rows.length)return;
+$('#review-order').addEventListener('click',async()=>{
+ const button=$('#review-order');if(button.disabled)return;
+ const items=Object.entries(cart).filter(([id,n])=>Number.isSafeInteger(n)&&n>0&&meals.some(m=>m.id===id)).map(([id,quantity])=>({id,quantity,price:meals.find(m=>m.id===id).price}));
+ if(!items.length)return;
  if(fulfilment.value==='Delivery'&&!zoneSelect.value){zoneSelect.focus();toast('Choose your delivery area');return;}
+ if(fulfilment.value==='Delivery'&&!$('#order-location').value.trim()){toast('Enter your delivery address');$('#order-location').focus();return;}
  if(!$('#order-date').checkValidity()){$('#order-date').reportValidity();return}
- const message=['Hello Lukas Kitchen! I would like to place this order.','',...rows,'','Subtotal: '+$('#cart-total').textContent,'Fulfilment: '+fulfilment.value,...(fulfilment.value==='Delivery'?['Delivery zone: '+zoneSelect.options[zoneSelect.selectedIndex].text,'Package: '+sizeSelect.options[sizeSelect.selectedIndex].text,'Delivery rate guide: '+getDeliveryRate()]:[]),'Preferred date: '+($('#order-date').value||'To be arranged'),'Delivery area / pickup notes: '+($('#order-location').value.trim()||'To be arranged'),'','Please advise transport and payment arrangements.'].join('\n');
- sendRequest(message,'#order-summary','Open WhatsApp again');
+ const contact=contactFields('order');if(!contact)return;
+ const data={...contact,items,fulfilment:fulfilment.value,date:$('#order-date').value,location:$('#order-location').value.trim(),deliveryZone:fulfilment.value==='Delivery'?zoneSelect.options[zoneSelect.selectedIndex].text:'',packageSize:sizeSelect.options[sizeSelect.selectedIndex].text,deliveryGuide:getDeliveryRate()};
+ button.disabled=true;const original=button.textContent;button.textContent='Saving order…';
+ try{
+  const result=await window.LukasLive.submit('order',data);
+  const rows=items.map(i=>{const m=meals.find(m=>m.id===i.id);return i.quantity+' × '+m.name+' — '+money(i.quantity*m.price)});
+  const message=['Hello Lukas Kitchen! I would like to place this order.','Customer: '+contact.customer,...rows,'Subtotal: '+money(result.subtotal??items.reduce((s,i)=>s+i.price*i.quantity,0)),'Fulfilment: '+data.fulfilment,'Delivery guide: '+data.deliveryGuide,'Preferred date: '+(data.date||'To be arranged'),'Address: '+(data.location||'To be arranged'),'Please advise payment and transport arrangements.'].join('\n');
+  sendRequest(message,'#order-summary',result.reference);
+ }catch(e){requestError('#order-summary',e.name==='AbortError'?'Connection timed out. Please try again. Your request reference is retained for retries.':e.message)}
+ finally{button.disabled=false;button.textContent=original}
 });
 renderMenu();renderCart();
 
@@ -125,3 +145,5 @@ if(view==='cart'||view==='booking'){
  }
  openModal(view);history.replaceState(null,'',location.pathname+location.hash);
 }
+
+})().catch(error=>console.error("Lukas Kitchen startup:",error));

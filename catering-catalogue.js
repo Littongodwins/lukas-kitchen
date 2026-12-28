@@ -1,13 +1,15 @@
-(() => {
+(async() => {
+ await window.LukasCatalogReady;
+ const e=window.LukasLive.escape;
  const data=window.LUKAS_CATERING||[];
  const $=s=>document.querySelector(s);
  const money=n=>'UGX '+n.toLocaleString('en-UG');
- const list=xs=>'<ul class="catalogue-list">'+xs.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+ const list=xs=>'<ul class="catalogue-list">'+xs.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul>';
  let current=data.find(p=>p.id===location.hash.slice(1))||data[0];
  if(!current)return;
  const tabs=$('#collection-tabs'),mobile=$('#collection-select'),panel=$('#collection-panel');
- tabs.innerHTML=data.map(p=>'<button type="button" data-collection="'+p.id+'" aria-pressed="false">'+p.short+'</button>').join('');
- mobile.innerHTML=data.map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('');
+ tabs.innerHTML=data.map(p=>'<button type="button" data-collection="'+p.id+'" aria-pressed="false">'+e(p.short)+'</button>').join('');
+ mobile.innerHTML=data.map(p=>'<option value="'+p.id+'">'+e(p.name)+'</option>').join('');
  const selection=(id,changeHash=true)=>{
   current=data.find(p=>p.id===id)||data[0];
   tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.collection===current.id)));
@@ -20,7 +22,7 @@
   panel.innerHTML=`<article class="collection-card">
    <div class="collection-image"><img src="assets/${p.image}" alt="Lukas Kitchen food and event service" loading="lazy" decoding="async"><span>FROM ${money(Math.min(...p.prices.map(t=>t.price)))}</span></div>
    <div class="collection-body">
-    <h3>${p.name}</h3><p>${p.description}</p>
+    <h3>${e(p.name)}</h3><p>${e(p.description)}</p>
     <div class="collection-quote">
      <label for="collection-tier">Select guest package</label>
      <select id="collection-tier">${p.prices.map((t,i)=>`<option value="${i}">${t.label} guests — ${money(t.price)}</option>`).join('')}<option value="custom">Other guest count / tailored quote</option></select>
@@ -29,8 +31,8 @@
     </div>
    </div></article>
    <div class="catalogue-details">
-    <details><summary>View full menu <span aria-hidden="true">+</span></summary><div class="details-content menu-groups">${p.menu.map(g=>'<div><h4>'+g.title+'</h4>'+list(g.items)+'</div>').join('')}</div></details>
-    <details><summary>What's included &amp; additional services <span aria-hidden="true">+</span></summary><div class="details-content"><h4>Package inclusions</h4>${list(p.inclusions)}<h4>${p.extras.length?'Optional extras':'Event arrangements'}</h4>${p.extras.length?list(p.extras):''}<p>${p.extraNote}</p></div></details>
+    <details><summary>View full menu <span aria-hidden="true">+</span></summary><div class="details-content menu-groups">${p.menu.map(g=>'<div><h4>'+e(g.title)+'</h4>'+list(g.items)+'</div>').join('')}</div></details>
+    <details><summary>What's included &amp; additional services <span aria-hidden="true">+</span></summary><div class="details-content"><h4>Package inclusions</h4>${list(p.inclusions)}<h4>${p.extras.length?'Optional extras':'Event arrangements'}</h4>${p.extras.length?list(p.extras):''}<p>${e(p.extraNote)}</p></div></details>
     <details><summary>Full guest-count price list <span aria-hidden="true">+</span></summary><div class="details-content"><table class="catalogue-rates"><caption>2026–2027 published package pricing</caption><thead><tr><th scope="col">Guests</th><th scope="col">Total package</th><th scope="col"><span class="sr-only">Choose</span></th></tr></thead><tbody>${p.prices.map((t,i)=>`<tr><td>${t.label}</td><td>${money(t.price)}</td><td><button type="button" data-tier="${i}" aria-label="Select ${t.label} guest package">Select</button></td></tr>`).join('')}</tbody></table></div></details>
     <details><summary>Booking &amp; payment terms <span aria-hidden="true">+</span></summary><div class="details-content">${list(p.terms)}<p>Payment and availability are arranged with Lukas Kitchen directly. <a href="tel:+256783838547">+256 783 838 547</a>.</p></div></details>
    </div>`;
