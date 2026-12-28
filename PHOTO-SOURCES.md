@@ -60,3 +60,6 @@ Replaced the low-resolution older highlight crops with authentic photography and
 - assets/brunch-service-hd.webp (1206 × 904) — original Lukas Kitchen brunch and desserts photography, matching the previously sourced brunch reel: https://www.instagram.com/lukas_kitchen_ltd/reel/DeiqroHNl12/
 - assets/corporate-event-display.webp (720 × 1280) — original still from 7 seconds into the on-site Vivo Energy event clip, sourced from https://www.instagram.com/reel/DgoolVcIssA/. No AI-generated food or people, and no upscaling.
 - Contact page uses the existing outdoor buffet photograph, assets/festival-food-hd.webp.
+
+## Sharing platter photo refresh — 28 December 2026
+The oversize Sunday lunch image in the homepage sharing-platter section is replaced by a food-led two-photo arrangement: original roasted meats and sides (assets/group-meal-hd.webp; 720 × 540) from the outdoor service reel DeLkoJltnon, and the 1050 × 325 photograph from the pinned Lukas Kitchen platter menu DSXD_E_DbcZ (assets/platter-food.webp). Both are existing real food photographs; no synthetic replacement or upscaling.

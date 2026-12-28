@@ -146,3 +146,159 @@ body:has(dialog[open]) .quick-contact-dock{visibility:hidden}
   .quick-contact-dock .mobile-actions a{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){body{scroll-behavior:auto}}
+
+/* Sharing collection: restrained food photography, a compact price list and
+   one deliberate frame instead of a tall, edge-to-edge service photograph. */
+#platters{
+  width:min(1260px,calc(100% - clamp(36px,8vw,112px)));
+  margin:clamp(24px,4vw,54px) auto 0;
+  padding:clamp(20px,3vw,38px);
+  display:grid;
+  grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  align-items:center;
+  gap:clamp(22px,4vw,58px);
+  background:#121412;
+  border:1px solid #30352e;
+  border-radius:10px;
+}
+#platters .feature-image{
+  min-width:0;
+  min-height:0;
+  width:100%;
+  display:grid;
+  grid-template-rows:minmax(0,1fr) minmax(0,.37fr);
+  gap:8px;
+  height:clamp(260px,28vw,376px);
+  align-self:center;
+}
+#platters .feature-image img{display:block;width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center;border-radius:5px;background:#1d201c}
+#platters .feature-image .platter-main-photo{object-position:50% 48%}
+#platters .feature-image .platter-detail-photo{object-position:50% 51%}
+#platters .feature-copy{padding:0;min-width:0}
+#platters h2{font-size:clamp(32px,3.4vw,49px);line-height:1.08}
+#platters .feature-copy p{margin:14px 0 16px;line-height:1.55}
+#platters .platter-prices{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+#platters .platter-prices div{padding:11px 0;gap:6px;align-items:center;font-size:14px}
+#platters .platter-prices span{text-align:right;white-space:nowrap}
+#platters .fine{margin:14px 0}
+#platters #browse-platters{min-height:44px}
+
+/* Detached delivery panel, clearly separated from the platter photography. */
+.delivery-strip{
+  width:min(1260px,calc(100% - clamp(36px,8vw,112px)));
+  margin:clamp(28px,4vw,52px) auto 0;
+  padding:clamp(22px,3vw,36px);
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.95fr) auto;
+  align-items:center;
+  gap:clamp(16px,2.4vw,32px);
+  border:1px solid #d8dcd3;
+  border-radius:10px;
+  background:#e9ebe6;
+}
+.delivery-strip h2{font-size:clamp(25px,2.4vw,34px);line-height:1.13;margin:8px 0 0}
+.delivery-strip h3{font-size:16px;margin:0 0 7px}
+.delivery-strip p{font-size:14px;line-height:1.55}
+.delivery-strip .button-outline{min-height:44px;white-space:nowrap;background:#f8f9f6;border-color:#a0afa0;color:#24452a}
+.delivery-strip .button-outline:hover{background:#dce5d8}
+
+/* Unified partner showcase: logos sit on one light stone surface, preserving
+   their brand colours and natural proportions. Heading and action share a row. */
+#clients.clients-section{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"heading action" "logos logos";
+  align-items:end;
+  gap:clamp(22px,3vw,36px) 24px;
+  text-align:left;
+  max-width:1440px;
+  margin:0 auto;
+  padding:clamp(42px,5vw,70px) clamp(18px,5vw,72px);
+  background:#080908;
+  border:0;
+}
+#clients .clients-heading{grid-area:heading;margin:0;max-width:none;min-width:0;text-align:left}
+#clients .clients-heading h2{font-size:clamp(32px,4.2vw,54px);margin:8px 0 10px}
+#clients .clients-heading p{margin:0;max-width:58ch;color:#bbc0b7;font-size:15px}
+#clients .client-cta{grid-area:action;justify-content:flex-end;align-self:end;margin:0}
+#clients .client-cta .button-outline{min-height:46px;padding:11px 18px;border-color:#687b5b;color:#d4ebc0;background:transparent;white-space:nowrap}
+#clients .client-cta .button-outline:hover{background:#253121}
+#clients .client-grid{
+  grid-area:logos;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  margin:0;
+  width:100%;
+  max-width:none;
+  background:#f1f2ee;
+  border-radius:10px;
+  border:1px solid #d5dad0;
+  padding:14px 12px;
+  gap:0;
+  overflow:hidden;
+}
+#clients .client-card{
+  min-width:0;
+  color:#151b15;
+  background:transparent;
+  border:0;
+  border-right:1px solid #d1d7cb;
+  border-radius:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  padding:21px 10px 16px;
+  gap:10px;
+  min-height:155px;
+}
+#clients .client-card:nth-child(4n),#clients .client-card:last-child{border-right:0}
+#clients .client-mark{
+  background:transparent;
+  border:0;
+  width:100%;
+  height:84px;
+  padding:0 8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#clients .client-mark img{width:auto;height:76px;max-width:100%;max-height:76px;object-fit:contain;mix-blend-mode:multiply}
+#clients .client-mark img[src$="vivo-energy-logo.webp"]{height:70px;max-height:70px;border-radius:3px}
+#clients .client-mark img[src$="avsi-logo.webp"]{height:84px;max-height:84px}
+#clients .client-card h3{margin:0;text-align:center;font-size:14px;line-height:1.35;font-weight:650;color:#1e2a20}
+#clients .client-source{font-size:12px;color:#596952;text-decoration:none;line-height:1.35;text-align:center}
+@media(max-width:1000px){
+  .delivery-strip{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .delivery-strip>div:first-child{grid-column:1/-1}
+  .delivery-strip>div:last-child{grid-column:1/-1}
+  .delivery-strip .button-outline{width:auto}
+}
+@media(max-width:800px){
+  #platters{width:calc(100% - 36px);grid-template-columns:1fr;padding:20px;gap:24px}
+  #platters .feature-image{height:clamp(230px,55vw,350px)}
+  #platters .feature-copy h2{font-size:clamp(32px,6vw,44px)}
+  .delivery-strip{width:calc(100% - 36px);margin-top:28px}
+  #clients.clients-section{grid-template-columns:1fr;grid-template-areas:"heading" "logos" "action";gap:20px}
+  #clients .client-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px}
+  #clients .client-card{min-height:146px;padding:16px 6px;border-right:1px solid #d1d7cb;border-bottom:1px solid #d1d7cb}
+  #clients .client-card:nth-child(2n),#clients .client-card:last-child{border-right:0}
+  #clients .client-card:nth-last-child(-n+2){border-bottom:0}
+  #clients .client-mark{height:77px}
+  #clients .client-mark img{max-height:65px}
+  #clients .client-mark img[src$="avsi-logo.webp"]{height:77px;max-height:77px}
+  #clients .client-mark img[src$="vivo-energy-logo.webp"]{height:65px;max-height:65px}
+  #clients .client-cta{justify-content:flex-start}
+  #clients .client-cta .button-outline{white-space:normal;text-align:center}
+}
+@media(max-width:480px){
+  #platters{width:calc(100% - 28px);padding:16px;gap:20px}
+  #platters .feature-image{height:230px}
+  #platters .platter-prices{grid-template-columns:minmax(0,1fr)}
+  #platters #browse-platters{width:100%}
+  .delivery-strip{width:calc(100% - 28px);padding:20px;grid-template-columns:1fr;gap:16px}
+  .delivery-strip .button-outline{width:100%;text-align:center;white-space:normal}
+  #clients .client-grid{padding:6px}
+  #clients .client-card{min-height:143px;gap:8px}
+  #clients .client-card h3{font-size:13px}
+  #clients .client-cta .button-outline{width:100%}
+}
