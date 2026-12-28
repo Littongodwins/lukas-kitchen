@@ -449,3 +449,101 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
  .premium-footer .footer-install{white-space:normal;text-align:center}
 }
 @media(max-width:350px){#platters.platter-editorial .platter-prices{grid-template-columns:minmax(0,1fr)}}
+
+/* Order bag: one independently scrolling panel, no shrinking or overlap. */
+#cart-drawer{
+  box-sizing:border-box;
+  display:block;
+  width:min(500px,100%);
+  height:100%;
+  height:100dvh;
+  max-height:100dvh;
+  top:0;bottom:auto;right:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:0 clamp(16px,3vw,26px) calc(28px + env(safe-area-inset-bottom,0px));
+  scroll-padding-top:105px;
+  scroll-padding-bottom:24px;
+}
+#cart-drawer .modal-top{
+  position:sticky;top:0;z-index:12;
+  padding:calc(20px + env(safe-area-inset-top,0px)) 0 16px;
+  margin:0 0 3px;
+  background:#0c0d0c;
+  border-bottom:1px solid #2b3329;
+}
+#cart-drawer .modal-top .close{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;margin:0}
+#cart-drawer .cart-items{display:block;min-height:0;flex:none;overflow:visible;padding:4px 0 10px}
+#cart-drawer .cart-line{
+  display:grid;grid-template-columns:64px minmax(0,1fr) auto 40px;
+  grid-template-areas:"photo detail qty remove";
+  align-items:center;gap:12px;min-width:0;padding:15px 0;
+  border-bottom:1px solid #272d26;
+}
+#cart-drawer .cart-line img{grid-area:photo;width:64px;height:64px;object-fit:cover;align-self:center;border-radius:6px}
+#cart-drawer .cart-line .detail{grid-area:detail;min-width:0;overflow-wrap:anywhere}
+#cart-drawer .cart-line .detail b{font-size:14px;line-height:1.3;color:#f1f4ef}
+#cart-drawer .cart-line .detail small{display:block;margin-top:5px;color:#b9c3b7;font-size:13px;white-space:normal}
+#cart-drawer .qty{grid-area:qty;display:grid;grid-template-columns:38px minmax(22px,auto) 38px;align-items:center;gap:4px;justify-content:start}
+#cart-drawer .qty button{height:40px;width:38px;border-radius:6px;color:#eff2ed;font-size:18px;line-height:1;cursor:pointer}
+#cart-drawer .qty button:hover,#cart-drawer .qty button:focus-visible{border-color:#a4cc7c;background:#293529}
+#cart-drawer .qty span{text-align:center;min-width:22px;font-size:14px;font-variant-numeric:tabular-nums}
+#cart-drawer .cart-line [data-remove]{grid-area:remove;display:grid;place-items:center;width:40px;height:40px;margin:0;align-self:center;font-size:20px;color:#f0f2ee}
+#cart-drawer .cart-bottom{display:block;min-width:0;padding:8px 0 0}
+#cart-drawer .total{gap:12px;flex-wrap:wrap;align-items:center;padding-top:17px;border-top:1px solid #3b4437}
+#cart-drawer .total b:last-child{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+#cart-drawer .cart-bottom .fine{margin:10px 0 16px;color:#b9c3b7;line-height:1.55}
+#cart-drawer .order-details,#cart-drawer .customer-details{min-width:0}
+#cart-drawer .order-details label,#cart-drawer .customer-details label{min-width:0}
+#cart-drawer .order-details input,#cart-drawer .order-details select,#cart-drawer .customer-details input{
+  min-width:0;width:100%;max-width:100%;min-height:46px;font-size:16px;box-sizing:border-box;
+}
+#cart-drawer #review-order{margin-top:10px;min-height:48px;white-space:normal}
+#cart-drawer .empty{margin:16px 0 8px;color:#b9c3b7;line-height:1.6}
+#cart-drawer button:focus-visible{outline:2px solid #b7d68e;outline-offset:3px}
+
+/* A fast, local confirmation animation with no animation library or extra asset. */
+.food-card .add{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:5px;
+  min-height:44px;min-width:0;white-space:normal;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .12s ease;
+  touch-action:manipulation;
+}
+.food-card .add:active{transform:scale(.97)}
+.food-card .add-check{width:0;height:18px;opacity:0;flex-shrink:0;overflow:visible}
+.food-card .add.is-added{background:#a6d477;color:#172315;border-color:#a6d477;animation:bag-add-confirm .3s ease both}
+.food-card .add.is-added .add-check{width:18px;opacity:1;animation:bag-check-in .32s ease both}
+.food-card .add.is-added .add-check path{stroke-dasharray:18;stroke-dashoffset:0;animation:bag-check-draw .3s ease both}
+.nav .bag.bag-pulse .bag-icon,.nav .bag.bag-pulse #cart-count{animation:bag-count-pulse .48s cubic-bezier(.2,.8,.2,1) both;transform-origin:center}
+@keyframes bag-add-confirm{0%{transform:scale(.96)}55%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes bag-check-in{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@keyframes bag-check-draw{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
+@keyframes bag-count-pulse{0%,100%{transform:scale(1)}40%{transform:scale(1.22)}70%{transform:scale(.96)}}
+@media(max-width:600px){
+ #cart-drawer{width:100%;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+ #cart-drawer .cart-line{
+  grid-template-columns:58px minmax(0,1fr) 40px;
+  grid-template-areas:"photo detail remove" "photo qty remove";
+  gap:8px 11px;padding:13px 0;align-items:center;
+ }
+ #cart-drawer .cart-line img{width:58px;height:65px;align-self:start;margin-top:2px}
+ #cart-drawer .qty{grid-template-columns:44px minmax(24px,auto) 44px;gap:6px}
+ #cart-drawer .qty button{height:44px;width:44px}
+ #cart-drawer .order-details,#cart-drawer .customer-details{grid-template-columns:minmax(0,1fr);gap:13px}
+ #cart-drawer .total{font-size:17px}
+ #cart-drawer .cart-line .detail b{font-size:14px}
+ body:not(:has(#modal-overlay:not([hidden]))) #toast{bottom:calc(85px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:340px){
+ #cart-drawer .cart-line{grid-template-columns:48px minmax(0,1fr) 36px;gap:8px}
+ #cart-drawer .cart-line img{width:48px;height:58px}
+ #cart-drawer .cart-line [data-remove]{width:36px;height:40px}
+ #cart-drawer .qty{grid-template-columns:38px minmax(20px,auto) 38px;gap:4px}
+ #cart-drawer .qty button{width:38px}
+}
+@media(prefers-reduced-motion:reduce){
+ .food-card .add,.food-card .add-check,.food-card .add-check path,.nav .bag.bag-pulse .bag-icon,.nav .bag.bag-pulse #cart-count{animation:none!important;transition:none!important}
+ .food-card .add:active{transform:none}
+}

@@ -6,12 +6,58 @@ const meals=window.LUKAS_MEALS||[{id:'combo',name:'Meat combo lunchbox',price:35
 const money=n=>'UGX '+n.toLocaleString('en-UG');let cart={};try{cart=JSON.parse(localStorage.getItem('lukas-concept-cart')||'{}')}catch{};let filter='meals';const $=s=>document.querySelector(s);let lastFocus=null;const collections=window.LUKAS_CATERING||[];
 const collectionSelect=$("#menu-type");for(const opt of collectionSelect.options){const p=collections.find(x=>x.id===opt.value);if(p)opt.textContent=p.name;}
 for(const [id,n] of Object.entries(cart)){const m=meals.find(x=>x.id===id);if(!m||!Number.isSafeInteger(n)||n<(m.min||1)||n>1000)delete cart[id];}
-function renderMenu(){const list=meals.filter(m=>m.category===filter);$('#menu-grid').innerHTML=list.map(m=>`<article class="food-card"><img src="assets/${esc(m.img)}" loading="lazy" decoding="async" alt="Lukas Kitchen food and catering"><div class="food-body"><h3>${esc(displayWords(m.name))}</h3><p>${esc(displayWords(m.desc))}</p><div class="food-bottom"><b>${money(m.price)}${m.min>1?' / pack':''}</b><button class="add" data-add="${esc(m.id)}">Add to bag</button></div></div></article>`).join('');document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.filter===filter)))}
+function renderMenu(){const list=meals.filter(m=>m.category===filter);$('#menu-grid').innerHTML=list.map(m=>`<article class="food-card"><img src="assets/${esc(m.img)}" loading="lazy" decoding="async" alt="Lukas Kitchen food and catering"><div class="food-body"><h3>${esc(displayWords(m.name))}</h3><p>${esc(displayWords(m.desc))}</p><div class="food-bottom"><b>${money(m.price)}${m.min>1?' / pack':''}</b><button type="button" class="add" data-add="${esc(m.id)}" aria-label="Add ${esc(displayWords(m.name))} to bag"><span class="add-label">Add to bag</span><svg class="add-check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></article>`).join('');document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.filter===filter)))}
 function save(){try{localStorage.setItem('lukas-concept-cart',JSON.stringify(cart))}catch{};renderCart()}
 function toast(msg){const x=$('#toast');x.textContent=msg;x.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>x.classList.remove('show'),2200)}
-function add(id){const m=meals.find(x=>x.id===id);if(!m)return;cart[id]=Math.min(1000,(cart[id]||0)+(cart[id]?1:m.min||1));save();toast(displayWords(m.name)+' added to bag')}
-function renderCart(){let sum=0,qty=0;const rows=Object.entries(cart).filter(([id,n])=>n>0&&meals.some(m=>m.id===id)).map(([id,n])=>{const m=meals.find(x=>x.id===id);sum+=m.price*n;qty+=n;return `<div class="cart-line"><img src="assets/${esc(m.img)}" alt=""><div class="detail"><b>${esc(displayWords(m.name))}</b><small>${money(m.price*n)}</small></div><div class="qty"><button data-qty="${esc(id)}" data-delta="-1" aria-label="Decrease ${esc(displayWords(m.name))}">−</button><span>${n}</span><button data-qty="${esc(id)}" data-delta="1" aria-label="Increase ${esc(displayWords(m.name))}">+</button></div><button class="close" data-remove="${esc(id)}" aria-label="Remove ${esc(displayWords(m.name))}">×</button></div>`}).join('');$('#cart-count').textContent=qty;$('#cart-items').innerHTML=rows||'<p class="empty">Your bag is empty. Explore the menu and add a meal or platter.</p>';$('#cart-total').textContent=money(sum);$('#review-order').disabled=!qty;$('#review-order').style.opacity=qty?1:0.5;$('#order-summary').hidden=true;updateDelivery()}
-function openModal(kind,event,packageId){lastFocus=document.activeElement;$('#modal-overlay').hidden=false;$('#cart-drawer').hidden=kind!=='cart';$('#booking-modal').hidden=kind!=='booking';document.body.style.overflow='hidden';if(kind==='cart'){renderCart();$('#cart-drawer .close').focus()}else{if(event)$('#event-type').value=event;if(packageId&&[...$('#menu-type').options].some(o=>o.value===packageId))$('#menu-type').value=packageId;$('#quote-summary').hidden=true;updateEstimate();$('#booking-modal .close').focus()}}
+const addFeedbackTimers=new WeakMap();
+let bagPulseTimer;
+function showAddFeedback(button,quantity){
+ if(!button)return;
+ clearTimeout(addFeedbackTimers.get(button));
+ const label=button.querySelector('.add-label');
+ if(!label)return;
+ label.textContent='Added ('+quantity+')';
+ button.classList.remove('is-added');
+ void button.offsetWidth;
+ button.classList.add('is-added');
+ addFeedbackTimers.set(button,setTimeout(()=>{
+  button.classList.remove('is-added');
+  label.textContent='Add to bag';
+ },1500));
+ const bag=$('.nav .bag');
+ if(bag){
+  clearTimeout(bagPulseTimer);
+  bag.classList.remove('bag-pulse');
+  void bag.offsetWidth;
+  bag.classList.add('bag-pulse');
+  bagPulseTimer=setTimeout(()=>bag.classList.remove('bag-pulse'),520);
+ }
+}
+function add(id,button){
+ const m=meals.find(x=>x.id===id);if(!m)return;
+ const previous=cart[id]||0;
+ const next=Math.min(1000,previous+(previous?1:m.min||1));
+ if(next===previous){toast('Maximum quantity reached for '+displayWords(m.name));return;}
+ cart[id]=next;save();
+ showAddFeedback(button,next);
+ toast(displayWords(m.name)+' added to bag. '+next+' in your bag.');
+}
+function changeQuantity(button){
+ const id=button.dataset.qty,m=meals.find(x=>x.id===id);if(!m)return;
+ const n=(cart[id]||0)+Number(button.dataset.delta);
+ if(n>1000){toast('Maximum quantity reached for '+displayWords(m.name));return;}
+ if(n<(m.min||1))delete cart[id];else cart[id]=n;
+ save();
+ const replacement=[...document.querySelectorAll('#cart-items [data-qty]')].find(b=>b.dataset.qty===id&&b.dataset.delta===button.dataset.delta);
+ (replacement||$('#cart-items [data-qty]')||$('#cart-drawer .close'))?.focus({preventScroll:true});
+}
+function removeItem(button){
+ delete cart[button.dataset.remove];
+ save();
+ ($('#cart-items [data-remove]')||$('#cart-drawer .close'))?.focus({preventScroll:true});
+}
+function renderCart(){let sum=0,qty=0;const rows=Object.entries(cart).filter(([id,n])=>n>0&&meals.some(m=>m.id===id)).map(([id,n])=>{const m=meals.find(x=>x.id===id);sum+=m.price*n;qty+=n;return `<div class="cart-line"><img src="assets/${esc(m.img)}" alt=""><div class="detail"><b>${esc(displayWords(m.name))}</b><small>${money(m.price*n)}</small></div><div class="qty" aria-label="Quantity"><button type="button" data-qty="${esc(id)}" data-delta="-1" aria-label="Decrease ${esc(displayWords(m.name))}">−</button><span aria-label="Quantity ${n}">${n}</span><button type="button" data-qty="${esc(id)}" data-delta="1" aria-label="Increase ${esc(displayWords(m.name))}">+</button></div><button type="button" class="close" data-remove="${esc(id)}" aria-label="Remove ${esc(displayWords(m.name))}">×</button></div>`}).join('');$('#cart-count').textContent=qty;$('#cart-items').innerHTML=rows||'<p class="empty">Your bag is empty. Explore the menu and add a meal or platter.</p>';$('#cart-total').textContent=money(sum);$('#review-order').disabled=!qty;$('#review-order').style.opacity=qty?1:0.5;$('#order-summary').hidden=true;updateDelivery()}
+function openModal(kind,event,packageId){lastFocus=document.activeElement;$('#modal-overlay').hidden=false;$('#cart-drawer').hidden=kind!=='cart';$('#booking-modal').hidden=kind!=='booking';document.body.style.overflow='hidden';if(kind==='cart'){renderCart();$('#cart-drawer').scrollTop=0;$('#cart-drawer .close').focus({preventScroll:true})}else{if(event)$('#event-type').value=event;if(packageId&&[...$('#menu-type').options].some(o=>o.value===packageId))$('#menu-type').value=packageId;$('#quote-summary').hidden=true;updateEstimate();$('#booking-modal .close').focus()}}
 function closeModal(){$('#modal-overlay').hidden=true;$('#cart-drawer').hidden=true;$('#booking-modal').hidden=true;document.body.style.overflow='';lastFocus?.focus()}
 let activeCollectionId=null;
 const tierField=$('#tier-field'), tierSelect=$('#package-tier');
@@ -53,7 +99,7 @@ function updateEstimate(preferredTier){
  return chosen?money(chosen.price)+' ('+displayWords(chosen.label)+' guest package)':'Custom quotation';
 }
 function setFilter(c){filter=c;renderMenu()}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.filter)setFilter(b.dataset.filter);if(b.dataset.add)add(b.dataset.add);if(b.dataset.open)openModal(b.dataset.open,b.dataset.event,b.dataset.package);if(b.hasAttribute('data-close'))closeModal();if(b.dataset.qty){const id=b.dataset.qty,m=meals.find(x=>x.id===id),n=(cart[id]||0)+Number(b.dataset.delta);if(n<(m.min||1)){delete cart[id]}else cart[id]=n;save()}if(b.dataset.remove){delete cart[b.dataset.remove];save()}});$('#modal-overlay').addEventListener('click',closeModal);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal-overlay').hidden)closeModal();if(e.key==='Tab'&&!$('#modal-overlay').hidden){const panel=$('#cart-drawer').hidden?$('#booking-modal'):$('#cart-drawer');const focusables=[...panel.querySelectorAll('button:not(:disabled),input,select,a[href]')].filter(el=>el.offsetParent!==null);let first=focusables[0],last=focusables.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});$('.mobile-toggle').addEventListener('click',e=>{let isOpen=$('.nav nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(isOpen));e.currentTarget.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation')});document.querySelectorAll('.nav nav a').forEach(a=>a.addEventListener('click',()=>{$('.nav nav').classList.remove('open');$('.mobile-toggle').setAttribute('aria-expanded','false')}));$('#browse-platters').addEventListener('click',()=>{setFilter('platters');$('#menu').scrollIntoView()});$('#guest-count').addEventListener('input',updateEstimate);$('#menu-type').addEventListener('change',()=>{tierSelect.value='';updateEstimate()});tierSelect.addEventListener('change',()=>updateEstimate());const zones=window.LUKAS_DELIVERY_ZONES || [];
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.filter)setFilter(b.dataset.filter);if(b.dataset.add)add(b.dataset.add,b);if(b.dataset.open)openModal(b.dataset.open,b.dataset.event,b.dataset.package);if(b.hasAttribute('data-close'))closeModal();if(b.dataset.qty)changeQuantity(b);if(b.dataset.remove)removeItem(b);});$('#modal-overlay').addEventListener('click',closeModal);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal-overlay').hidden)closeModal();if(e.key==='Tab'&&!$('#modal-overlay').hidden){const panel=$('#cart-drawer').hidden?$('#booking-modal'):$('#cart-drawer');const focusables=[...panel.querySelectorAll('button:not(:disabled),input,select,a[href]')].filter(el=>el.offsetParent!==null);let first=focusables[0],last=focusables.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});$('.mobile-toggle').addEventListener('click',e=>{let isOpen=$('.nav nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(isOpen));e.currentTarget.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation')});document.querySelectorAll('.nav nav a').forEach(a=>a.addEventListener('click',()=>{$('.nav nav').classList.remove('open');$('.mobile-toggle').setAttribute('aria-expanded','false')}));$('#browse-platters').addEventListener('click',()=>{setFilter('platters');$('#menu').scrollIntoView()});$('#guest-count').addEventListener('input',updateEstimate);$('#menu-type').addEventListener('change',()=>{tierSelect.value='';updateEstimate()});tierSelect.addEventListener('change',()=>updateEstimate());const zones=window.LUKAS_DELIVERY_ZONES || [];
 const zoneSelect=$('#delivery-zone'),sizeSelect=$('#delivery-size'),fulfilment=$('#fulfilment');
 let manuallySized=false;
 for(const z of zones){
