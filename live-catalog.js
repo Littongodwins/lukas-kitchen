@@ -16,9 +16,9 @@
    const data=await response.json();if(!Array.isArray(data.meals)||!Array.isArray(data.collections)||data.collections.length!==5)throw Error('Invalid catalogue');
    window.LUKAS_MEALS=data.meals;window.LUKAS_CATERING=data.collections;
    const list=document.querySelector('.platter-prices');if(list){list.replaceChildren();for(const m of data.meals.filter(m=>m.category==='platters')){
-    const row=document.createElement('div'),label=document.createElement('b'),price=document.createElement('span');label.textContent=m.name.replace(/^Shareable platter\s*·\s*/i,'');price.textContent='UGX '+m.price.toLocaleString('en-UG');row.append(label,price);list.append(row);
+    const row=document.createElement('div'),label=document.createElement('b'),price=document.createElement('span');label.textContent=m.name.replace(/^Shareable platter\s*·\s*/i,'').replace(/–/g,' to ');price.textContent='UGX '+m.price.toLocaleString('en-UG');row.append(label,price);list.append(row);
    }}
-   const from=document.getElementById('catering-from');if(from){const prices=data.collections.flatMap(p=>p.prices.map(t=>t.price));if(prices.length)from.textContent='2026–2027 package pricing · From UGX '+Math.min(...prices).toLocaleString('en-UG')}
+   const from=document.getElementById('catering-from');if(from){const prices=data.collections.flatMap(p=>p.prices.map(t=>t.price));if(prices.length)from.textContent='2026 to 2027 package pricing · From UGX '+Math.min(...prices).toLocaleString('en-UG')}
    return true;
   }catch{return false}
  })();

@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Lukas Kitchen",
+  "short_name": "Lukas Kitchen",
+  "description": "Order meals, explore sharing platters and plan your events with Lukas Kitchen in Kampala.",
+  "lang": "en",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080908",
+  "theme_color": "#080908",
+  "icons": [
+    {"src":"assets/app-icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"assets/app-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"assets/app-icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

@@ -16,7 +16,7 @@ window.LUKAS_DELIVERY_ZONES = [
       "Wandegeya (nearby)"
     ],
     "individual": "UGX 5,000",
-    "bulky": "UGX 10,000–15,000"
+    "bulky": "UGX 10,000 to 15,000"
   },
   {
     "id": "kira",
@@ -30,8 +30,8 @@ window.LUKAS_DELIVERY_ZONES = [
       "Kireka",
       "Seeta (nearby)"
     ],
-    "individual": "UGX 7,000–10,000",
-    "bulky": "UGX 10,000–15,000"
+    "individual": "UGX 7,000 to 10,000",
+    "bulky": "UGX 10,000 to 15,000"
   },
   {
     "id": "east",
@@ -44,8 +44,8 @@ window.LUKAS_DELIVERY_ZONES = [
       "Mukono",
       "Surrounding areas"
     ],
-    "individual": "UGX 10,000–15,000",
-    "bulky": "UGX 15,000–20,000"
+    "individual": "UGX 10,000 to 15,000",
+    "bulky": "UGX 15,000 to 20,000"
   },
   {
     "id": "north",
@@ -60,8 +60,8 @@ window.LUKAS_DELIVERY_ZONES = [
       "Chetume",
       "Gayaza Road (nearer areas)"
     ],
-    "individual": "UGX 5,000–7,000",
-    "further": "UGX 10,000–15,000",
+    "individual": "UGX 5,000 to 7,000",
+    "further": "UGX 10,000 to 15,000",
     "farAreas": [
       "Gayaza",
       "Manyangwa",
@@ -110,7 +110,7 @@ window.LUKAS_DELIVERY_ZONES = [
       "Busega",
       "Wakiso (nearby areas)"
     ],
-    "individual": "UGX 10,000–15,000"
+    "individual": "UGX 10,000 to 15,000"
   },
   {
     "id": "entebbe",
@@ -123,7 +123,7 @@ window.LUKAS_DELIVERY_ZONES = [
       "Abayita Ababiri",
       "Surrounding areas"
     ],
-    "individual": "UGX 10,000–15,000",
+    "individual": "UGX 10,000 to 15,000",
     "further": "UGX 20,000",
     "farAreas": [
       "Katabi",
@@ -140,10 +140,10 @@ window.LUKAS_DELIVERY_ZONES = [
       "Munyonyo",
       "Gaba"
     ],
-    "individual": "UGX 10,000–20,000",
+    "individual": "UGX 10,000 to 20,000",
     "rateList": [
       "UGX 10,000",
-      "UGX 12,000–15,000",
+      "UGX 12,000 to 15,000",
       "UGX 20,000"
     ],
     "note": "The published card lists these rate levels for the corridor."

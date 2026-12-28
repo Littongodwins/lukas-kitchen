@@ -48,7 +48,7 @@
     if(!dates.length){suggestions.hidden=true;return;}
     const p=document.createElement('p');p.textContent='Try another date';suggestions.append(p);
     const list=document.createElement('div');list.className='availability-chips';
-    for(const d of dates){const b=document.createElement('button');b.type='button';b.className='availability-chip';b.textContent=fmt(d.date,{weekday:'short',day:'numeric',month:'short'});b.setAttribute('aria-label',b.textContent+(d.state==='open'?' — '+d.remaining+' slots shown':' — request availability'));b.addEventListener('click',()=>select(d.date));list.append(b)}
+    for(const d of dates){const b=document.createElement('button');b.type='button';b.className='availability-chip';b.textContent=fmt(d.date,{weekday:'short',day:'numeric',month:'short'});b.setAttribute('aria-label',b.textContent+(d.state==='open'?', '+d.remaining+' slots shown':', request availability'));b.addEventListener('click',()=>select(d.date));list.append(b)}
     suggestions.append(list);
     if(dates.some(d=>d.state==='unknown')){const note=document.createElement('small');note.textContent='Our Customer Care Team will confirm dates shown as request availability.';suggestions.append(note)}
     suggestions.hidden=false;
