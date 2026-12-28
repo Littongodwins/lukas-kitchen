@@ -575,3 +575,38 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
 }
 .delivery-strip .button-outline{background:#eef3ec}
 .delivery-strip .button-outline:hover{background:#dce5d8}
+
+/* Friendly, optional app invitation. Native dialog stays above page furniture and
+   respects the viewport and safe areas without trapping a customer at checkout. */
+#install-app-dialog{width:min(420px,calc(100% - 28px));padding:25px;border-color:#536b46;background:#111510;box-shadow:0 20px 75px #000c;border-radius:16px}
+#install-app-dialog[open]{animation:install-enter .24s ease-out both}
+#install-app-dialog .install-dialog-head{grid-template-columns:64px minmax(0,1fr) 36px;gap:12px;align-items:start}
+#install-app-dialog .install-dialog-head img{width:64px;height:64px;object-fit:cover;border-radius:15px}
+#install-app-dialog .eyebrow{font-size:10px;letter-spacing:.12em;margin-bottom:6px;color:#b5d891}
+#install-app-dialog h2{font-size:clamp(21px,5vw,27px);line-height:1.15}
+#install-app-dialog .install-dialog-head p{margin-top:8px;line-height:1.55;color:#d4dfcf}
+#install-app-dialog .install-close{width:36px;height:36px;line-height:1;flex-shrink:0}
+#install-app-dialog .install-state{padding-top:18px}
+#install-app-dialog .install-benefits{display:grid;gap:8px;margin:0 0 18px;padding:12px 14px;background:#1b251a;border:1px solid #394b31;border-radius:9px;font-size:13px;color:#dce5d8}
+#install-app-dialog .install-benefits span{display:flex;align-items:center;gap:8px}
+#install-app-dialog .install-benefits svg{width:17px;height:17px;color:#b7dc8a;flex-shrink:0}
+#install-app-dialog .install-primary{display:block;width:100%;min-height:48px;margin-top:15px;background:#a8d477;border-color:#a8d477;border-radius:7px;color:#132012;white-space:normal;text-align:center;font-size:14px;font-weight:700;touch-action:manipulation}
+#install-app-dialog .install-primary:hover{background:#c0e39c;border-color:#c0e39c}
+#install-app-dialog .install-later{display:block;width:100%;min-height:44px;background:none;border:0;color:#dce5d8;font-size:13px;margin-top:5px;text-align:center;cursor:pointer}
+#install-app-dialog .install-status-box{display:flex;gap:13px;align-items:flex-start;padding:16px;background:#202b1d;border:1px solid #4b623c;border-radius:10px}
+#install-app-dialog .install-status-box strong{display:block;font-size:15px;color:#ebf1e8}
+#install-app-dialog .install-status-box p{color:#c9d6c3;font-size:13px;line-height:1.55;margin:5px 0 0}
+#install-app-dialog .install-spinner{width:24px;height:24px;flex:0 0 24px;margin-top:3px;border-radius:50%;border:2px solid #4b623c;border-top-color:#b8df86;animation:install-spin .8s linear infinite}
+#install-app-dialog .install-success svg{width:28px;height:28px;flex:0 0 28px;color:#a8d477}
+#install-app-dialog .install-platform{margin-top:0;padding-top:0;border-top:0}
+#install-app-dialog .install-platform li+li{margin-top:5px}
+#install-app-dialog [hidden]{display:none!important}
+@keyframes install-enter{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes install-spin{to{transform:rotate(360deg)}}
+@media(max-width:380px){
+ #install-app-dialog{padding:18px}
+ #install-app-dialog .install-dialog-head{grid-template-columns:48px minmax(0,1fr) 34px;gap:9px}
+ #install-app-dialog .install-dialog-head img{width:48px;height:48px;border-radius:11px}
+ #install-app-dialog .install-close{width:34px;height:34px}
+}
+@media(prefers-reduced-motion:reduce){#install-app-dialog[open],#install-app-dialog .install-spinner{animation:none!important}}
