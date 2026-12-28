@@ -547,3 +547,31 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
  .food-card .add,.food-card .add-check,.food-card .add-check path,.nav .bag.bag-pulse .bag-icon,.nav .bag.bag-pulse #cart-count{animation:none!important;transition:none!important}
  .food-card .add:active{transform:none}
 }
+
+/* Signature sage replaces the former ivory/white card surfaces. Keep all dark
+   panels, content photography, and the existing high-contrast action colours. */
+:root{
+  --sage-card:#dce5d8;
+  --sage-card-border:#b8c9b3;
+  --paper:var(--sage-card);
+  --stone:var(--sage-card);
+}
+.food-card,.experience-card,.gallery-item,.contact-form-card,.collection-body,
+.delivery-strip,.welcome,.story-section{
+  background:var(--sage-card);
+  border-color:var(--sage-card-border);
+}
+#clients .client-grid,.client-mark{
+  background:var(--sage-card);
+  border-color:var(--sage-card-border);
+}
+#clients .client-card{border-right-color:var(--sage-card-border);border-bottom-color:var(--sage-card-border)}
+#clients .client-mark{background:transparent;border:0}
+/* Keep editable fields slightly lighter than their cards so they remain easy to
+   identify. The delivery action retains distinct hover feedback. */
+.contact-form-card input,.contact-form-card select,.contact-form-card textarea,
+.collection-quote select,.contact-form-card select option,.collection-quote select option{
+  background:#eef3ec;
+}
+.delivery-strip .button-outline{background:#eef3ec}
+.delivery-strip .button-outline:hover{background:#dce5d8}
