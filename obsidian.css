@@ -32,3 +32,51 @@ select option{background:#171817}
 /* A small amount of crisp neutral contrast for the catalogue and contact form. */
 .contact-form-card input,.contact-form-card select,.contact-form-card textarea,.collection-quote select{background:#fff;color:#20241f;border-color:#c6cbc4}
 .contact-form-card select option,.collection-quote select option{background:#fff;color:#20241f}
+
+/* Compact two-column corporate editorial section. Its height is determined by the
+   content, not the intrinsic height of a portrait photograph. */
+.corporate {
+  display:grid;
+  grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items:center;
+  gap:clamp(24px,3.6vw,52px);
+  min-height:0;
+  max-width:1440px;
+  margin:0 auto;
+  padding:clamp(26px,3.6vw,50px) clamp(24px,5vw,72px);
+  background:#0b0c0b;
+  border-top:1px solid #262a25;
+  border-bottom:1px solid #262a25;
+}
+.corporate-copy{min-width:0;padding:0;align-self:center}
+.corporate h2{font-size:clamp(31px,3.25vw,49px);line-height:1.08;max-width:16ch}
+.corporate-copy p{margin:14px 0;max-width:52ch;line-height:1.55}
+.corporate-copy ul{margin:0 0 20px;line-height:1.5}
+.corporate-copy ul li{margin:4px 0}
+.corporate > img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;max-height:380px;border-radius:5px;background:#202220;align-self:center}
+.corporate .light-button{min-height:44px;padding:13px 20px}
+
+/* Matching direct call action, with phone dialler integration; no extra script. */
+.call-float{position:fixed;left:clamp(14px,2.6vw,32px);bottom:calc(19px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:13px 19px;min-height:53px;background:#a8d477;color:#101610;border:1px solid #b9dd97;font-size:13px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 4px 18px #0005;transition:background .18s ease,transform .18s ease}
+.call-float svg{flex:none;width:23px;height:23px}
+.call-float:hover{background:#c3e5a3;color:#101610;transform:translateY(-2px)}
+.call-float:focus-visible{outline:3px solid #e0f2cd;outline-offset:3px}
+@media(max-width:850px){
+  .corporate{grid-template-columns:1fr;padding:32px 22px;gap:24px}
+  .corporate h2{max-width:19ch;font-size:clamp(33px,6vw,46px)}
+  .corporate > img{aspect-ratio:4/3;max-height:350px}
+  .call-float{left:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:48px;height:48px;min-height:48px;padding:0;border-radius:50%}
+  .call-float span{display:none}
+  .whatsapp-float{right:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:48px;height:48px;min-height:48px;padding:0;border-radius:50%}
+  .whatsapp-float span{display:none}
+  .whatsapp-float svg{width:26px;height:26px}
+  .mobile-actions{padding-left:70px;padding-right:70px;gap:6px}
+  .mobile-actions a{min-width:0;font-size:12px;line-height:1.2;padding:6px 4px}
+}
+@media(max-width:350px){
+  .call-float,.whatsapp-float{width:44px;height:44px;min-height:44px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .call-float{left:8px}.whatsapp-float{right:8px}
+  .mobile-actions{padding-inline:59px;gap:5px}
+  .mobile-actions a{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.call-float{transition:none}}

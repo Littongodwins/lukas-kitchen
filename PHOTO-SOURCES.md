@@ -54,3 +54,9 @@ Replaced the low-resolution older highlight crops with authentic photography and
 - `assets/festival-food-hd.webp` (928 × 696) — outdoor food service, original reel cover https://www.instagram.com/reel/DeLkoJltnon/
 - `assets/group-meal-hd.webp` (720 × 540) — roasted meats and group meal, original outdoor buffet footage https://www.instagram.com/reel/DeLkoJltnon/
 - `assets/sharing-meal-hd.webp` (1206 × 904) — original Sunday lunch cover https://www.instagram.com/reel/DeEPZpyRZXP/
+
+
+## Corporate layout and image refresh — 28 December 2026
+- assets/brunch-service-hd.webp (1206 × 904) — original Lukas Kitchen brunch and desserts photography, matching the previously sourced brunch reel: https://www.instagram.com/lukas_kitchen_ltd/reel/DeiqroHNl12/
+- assets/corporate-event-display.webp (720 × 1280) — original still from 7 seconds into the on-site Vivo Energy event clip, sourced from https://www.instagram.com/reel/DgoolVcIssA/. No AI-generated food or people, and no upscaling.
+- Contact page uses the existing outdoor buffet photograph, assets/festival-food-hd.webp.
