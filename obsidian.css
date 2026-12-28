@@ -302,3 +302,90 @@ body:has(dialog[open]) .quick-contact-dock{visibility:hidden}
   #clients .client-card h3{font-size:13px}
   #clients .client-cta .button-outline{width:100%}
 }
+
+/* Corporate utility bar: distinct from the navigation, with a restrained
+   brand-colour divider rather than two visually merged black surfaces. */
+.concept.social-top{
+  position:relative;
+  background:#141614;
+  border:0;
+  border-bottom:1px solid #35402e;
+  color:#e6e9e2;
+  padding-top:9px;
+  padding-bottom:9px;
+}
+.concept.social-top::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-1px;
+  height:1px;
+  background:linear-gradient(90deg,#2f392d 0%,#728b58 32%,#48573c 67%,#30392c 100%);
+  pointer-events:none;
+}
+.social-top>span:first-child{color:#c0de9e;font-weight:700;letter-spacing:.085em}
+.social-top .concept-note{color:#c5cac1;letter-spacing:.005em}
+.social-top .header-socials .social-link{color:#dce2d7;font-weight:500}
+.social-top .header-socials .social-link:hover{color:#bcdc91}
+.social-top .header-socials .social-link+.social-link{border-left-color:#3a4337}
+.nav{background:#080908;border-bottom:1px solid #2a3027;box-shadow:0 4px 18px #0003}
+.nav .brand{gap:10px}
+.nav nav a[aria-current=page]:after{height:2px;background:#a8d477;border-radius:2px}
+.nav .nav-book{border-radius:4px}
+.nav .bag{border-radius:4px}
+
+/* Real photographs, aligned top-to-bottom. The new image-specific class avoids
+   legacy .hero-detail margins, borders and padding being applied to photos. */
+.luxe-hero .hero-photo{
+  position:absolute;
+  top:16px;
+  bottom:16px;
+  left:43%;
+  right:16px;
+  width:auto;
+  height:auto;
+  min-height:0;
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  grid-template-rows:minmax(0,1fr);
+  align-items:stretch;
+  gap:5px;
+  overflow:hidden;
+  border:1px solid #2c332b;
+  border-radius:10px;
+  background:#080908;
+}
+.luxe-hero .hero-photo > img{
+  display:block;
+  position:static;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  object-fit:cover;
+  object-position:50% 57%;
+}
+.luxe-hero .hero-photo > .hero-secondary-photo{object-position:50% 60%}
+.luxe-hero .hero-copy{position:relative;z-index:2}
+.luxe-hero::after{
+  background:linear-gradient(90deg,#080908 0%,#080908fa 31%,#080908d9 43%,#08090861 59%,#08090812 83%,#08090808 100%),linear-gradient(0deg,#080908ca,transparent 32%);
+}
+.native-video{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+@media(max-width:850px){
+  .luxe-hero .hero-photo{inset:0;display:block;width:100%;height:100%;border:0;border-radius:0}
+  .luxe-hero .hero-photo>.hero-secondary-photo{display:none}
+  .luxe-hero .hero-photo>.hero-primary-photo{width:100%;height:100%;object-position:55% 55%}
+  .luxe-hero::after{background:linear-gradient(90deg,#080908e8,#08090870),linear-gradient(0deg,#080908ed,transparent 62%)}
+  .nav nav{background:#080908}
+}
+@media(max-width:600px){
+  .concept.social-top{padding:8px 12px;gap:6px}
+  .social-top .header-socials{gap:8px}
+  .social-top .header-socials .social-link{font-size:11px}
+  .social-top .header-socials .social-link+.social-link{padding-left:8px}
+  .luxe-hero .hero-photo>.hero-primary-photo{object-position:56% 55%}
+}

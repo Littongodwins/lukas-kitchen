@@ -63,3 +63,6 @@ Replaced the low-resolution older highlight crops with authentic photography and
 
 ## Sharing platter photo refresh — 28 December 2026
 The oversize Sunday lunch image in the homepage sharing-platter section is replaced by a food-led two-photo arrangement: original roasted meats and sides (assets/group-meal-hd.webp; 720 × 540) from the outdoor service reel DeLkoJltnon, and the 1050 × 325 photograph from the pinned Lukas Kitchen platter menu DSXD_E_DbcZ (assets/platter-food.webp). Both are existing real food photographs; no synthetic replacement or upscaling.
+
+## Editorial hero refresh — 28 December 2026
+The homepage hero now uses the original outdoor buffet cover (assets/buffet-service.webp, 928 × 1650, Instagram DeLkoJltnon) and original brunch buffet and desserts cover (assets/brunch-desserts.webp, 928 × 1650, Instagram DeiqroHNl12), displayed in an aligned frame. Mobile shows the primary photo alone. No AI image editing or upscaling. Native video controls request no download menu; these public source videos are not DRM protected.
